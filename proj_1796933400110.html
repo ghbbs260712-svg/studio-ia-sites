@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Club | Pet Shop Moderno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+<style>svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+:root {
+    --bg-color: #FAF8F5;
+    --card-bg: #FFFFFF;
+    --text-color: #2D3732;
+    --text-muted: #6B7A72;
+    --salvia: #8EA89D;
+    --salvia-dark: #718D81;
+    --terracota: #D37055;
+    --terracota-dark: #B85B41;
+    --border-color: #E2ECE7;
+    --shadow: 0 10px 30px rgba(45, 55, 50, 0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--text-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* BOTÕES */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--terracota);
+    color: #FFF;
+}
+
+.btn-primary:hover {
+    background-color: var(--terracota-dark);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--salvia);
+    color: var(--salvia-dark);
+}
+
+.btn-outline:hover {
+    background-color: var(--salvia);
+    color: #FFF;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(250, 248, 245, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+    padding: 15px 0;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--terracota);
+}
+
+.logo svg {
+    stroke: var(--terracota);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--terracota);
+}
+
+.cart-btn {
+    position: relative;
+    background: var(--salvia);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #FFF;
+    transition: var(--transition);
+}
+
+.cart-btn:hover {
+    background: var(--salvia-dark);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--terracota);
+    color: #FFF;
+    font-size: 0.75rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+/* HERO */
+.hero {
+    padding: 160px 0 100px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--border-color);
+    color: var(--salvia-dark);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 30px;
+    object-fit: cover;
+    box-shadow: var(--shadow);
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 30px;
+    left: -30px;
+    background: var(--card-bg);
+    padding: 15px 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.floating-card svg {
+    stroke: var(--salvia-dark);
+}
+
+.floating-card strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.floating-card span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* DIFERENCIAIS */
+.features {
+    padding: 60px 0;
+    background-color: #FFF;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--terracota);
+}
+
+.feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* CATÁLOGO */
+.catalog {
+    padding: 100px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-muted);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: var(--salvia);
+    color: #FFF;
+    border-color: var(--salvia);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.product-img {
+    position: relative;
+    height: 220px;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.product-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--terracota);
+}
+
+.btn-add {
+    background: var(--border-color);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.btn-add:hover {
+    background: var(--salvia);
+    color: #FFF;
+}
+
+/* CALCULADORA */
+.calculator-section {
+    padding: 80px 0;
+    background-color: #FFF;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calc-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--bg-color);
+    padding: 40px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.calc-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.calc-header h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.calc-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input, .form-group select {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: #FFF;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus, .form-group select:focus {
+    border-color: var(--salvia);
+}
+
+.calc-result {
+    margin-top: 30px;
+    background: var(--salvia);
+    color: #FFF;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.calc-result h3 {
+    color: #FFF;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* DEPOIMENTOS */
+.testimonials {
+    padding: 100px 0;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.testimonial-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stars {
+    color: #E6B800;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+.author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.author span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* FAQ */
+.faq-section {
+    padding: 80px 0;
+    background-color: #FFF;
+    border-top: 1px solid var(--border-color);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: #FFF;
+    border: none;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-color);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.faq-question svg {
+    transition: var(--transition);
+    color: var(--terracota);
+}
+
+.faq-item.active .faq-question svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: var(--bg-color);
+}
+
+.faq-answer p {
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #2D3732;
+    color: #FFF;
+    padding: 80px 0 30px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.footer-logo .logo {
+    color: var(--salvia);
+    margin-bottom: 15px;
+}
+
+.footer-logo .logo svg {
+    stroke: var(--salvia);
+}
+
+.footer-logo p {
+    color: #A3B1A8;
+    font-size: 0.95rem;
+}
+
+.footer-links h4, .footer-contact h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #FFF;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: #A3B1A8;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: #FFF;
+}
+
+.footer-contact p {
+    color: #A3B1A8;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #A3B1A8;
+    font-size: 0.9rem;
+}
+
+/* CARRINHO LATERAL */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--bg-color);
+    z-index: 2100;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transition: right 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.active {
+    right: 0;
+}
+
+.cart-header {
+    padding: 20px;
+    background: #FFF;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.close-cart {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.cart-body {
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 50px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFF;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.cart-item-info h4 {
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.cart-item-info span {
+    font-size: 0.85rem;
+    color: var(--terracota);
+    font-weight: 700;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.remove-item {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.remove-item:hover {
+    color: var(--terracota);
+}
+
+.cart-footer {
+    padding: 20px;
+    background: #FFF;
+    border-top: 1px solid var(--border-color);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.cart-total strong {
+    color: var(--terracota);
+    font-size: 1.3rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 992px) {
+    .hero-grid, .features-grid, .products-grid, .testimonials-grid, .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}</style></head>
+<body>
+
+    <!-- NAVBAR FIXA -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.172C10 3.982 8.982 3 7.793 3 6.55 3 5.5 4.05 5.5 5.293c0 1.144.75 2.11 1.707 2.414L8 8.12M14 5.172C14 3.982 15.018 3 16.207 3 17.45 3 18.5 4.05 18.5 5.293c0 1.144-.75 2.11-1.707 2.414L16 8.12M6.5 12C4.5 12 3 13.5 3 15.5c0 2 1.5 3.5 3.5 3.5h11c2 0 3.5-1.5 3.5-3.5 0-2-1.5-3.5-3.5-3.5h-11z"/></svg>
+                <span>Paw Club</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#calculadora">Calculadora de Ração</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn" aria-label="Abrir Carrinho">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO 2 COLUNAS -->
+    <section class="hero" id="inicio">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="badge">Amor e Cuidado Natural</span>
+                <h1>O bem-estar que seu pet merece, na porta da sua casa.</h1>
+                <p>Alimentação natural de alta qualidade, brinquedos estimulantes e acessórios aconchegantes para cães e gatos cheios de vida.</p>
+                <div class="hero-buttons">
+                    <a href="#catalogo" class="btn btn-primary">Ver Catálogo</a>
+                    <a href="#calculadora" class="btn btn-outline">Calcular Porção Ideal</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Cão feliz deitado" />
+                <div class="floating-card">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <div>
+                        <strong>100% Natural</strong>
+                        <span>Ingredientes selecionados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="features" id="diferenciais">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                    </div>
+                    <h3>Entrega Expressa</h3>
+                    <p>Receba seus produtos no mesmo dia fazendo o pedido até às 14h.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </div>
+                    <h3>Receitas Veterinárias</h3>
+                    <p>Desenvolvido por especialistas em nutrologia e comportamento animal.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>Garantia de Satisfação</h3>
+                    <p>Seu pet vai amar ou devolvemos 100% do seu dinheiro investido.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO FILTRÁVEL -->
+    <section class="catalog" id="catalogo">
+        <div class="container">
+            <div class="section-header">
+                <h2>Explore Nosso Catálogo</h2>
+                <p>Tudo o que seu pet precisa para uma vida longa e saudável</p>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="racoes">Rações Naturais</button>
+                <button class="filter-btn" data-filter="brinquedos">Brinquedos</button>
+                <button class="filter-btn" data-filter="acessorios">Camas & Acessórios</button>
+            </div>
+
+            <!-- Vitrine (6 Cards) -->
+            <div class="products-grid" id="productsGrid">
+                
+                <!-- Card 1 -->
+                <div class="product-card" data-category="racoes" data-name="Ração Natural Frango & Vegetais" data-price="89.90">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=600&q=80" alt="Ração Natural">
+                        <span class="product-tag">Natural</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Rações Naturais</span>
+                        <h3>Ração Natural Frango & Vegetais</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 89,90</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="product-card" data-category="brinquedos" data-name="Mordedor Sustentável de Corda" data-price="34.50">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1535294435445-d7249521ef2e?auto=format&fit=crop&w=600&q=80" alt="Mordedor">
+                        <span class="product-tag">Divertido</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Brinquedos</span>
+                        <h3>Mordedor Sustentável de Corda</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 34,50</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="product-card" data-category="acessorios" data-name="Cama Nuvem Acolchoada Sálvia" data-price="149.00">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?auto=format&fit=crop&w=600&q=80" alt="Cama Pet">
+                        <span class="product-tag">Conforto</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Camas & Acessórios</span>
+                        <h3>Cama Nuvem Acolchoada Sálvia</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 149,00</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="product-card" data-category="racoes" data-name="Ração Hipoalergênica Cordeiro" data-price="119.90">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1568640347023-a616a95bc3ad?auto=format&fit=crop&w=600&q=80" alt="Ração Cordeiro">
+                        <span class="product-tag">Premium</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Rações Naturais</span>
+                        <h3>Ração Hipoalergênica Cordeiro</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 119,90</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="product-card" data-category="brinquedos" data-name="Brinquedo Recheável Kong Pet" data-price="59.90">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1608474847297-59f4f4a5f4f7?auto=format&fit=crop&w=600&q=80" alt="Brinquedo Kong">
+                        <span class="product-tag">Interativo</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Brinquedos</span>
+                        <h3>Brinquedo Recheável Kong Pet</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 59,90</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="product-card" data-category="acessorios" data-name="Coleira & Guia Terracota Chic" data-price="79.00">
+                    <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=600&q=80" alt="Coleira">
+                        <span class="product-tag">Estilo</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Camas & Acessórios</span>
+                        <h3>Coleira & Guia Terracota Chic</h3>
+                        <div class="product-footer">
+                            <span class="price">R$ 79,00</span>
+                            <button class="btn-add add-to-cart">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA DE RAÇÃO -->
+    <section class="calculator-section" id="calculadora">
+        <div class="container">
+            <div class="calc-wrapper">
+                <div class="calc-header">
+                    <h2>Calculadora de Porção Ideal</h2>
+                    <p>Descubra a quantidade exata de ração natural que seu pet precisa consumir diariamente.</p>
+                </div>
+                <form class="calc-form" id="calcForm">
+                    <div class="form-group">
+                        <label for="petWeight">Peso do Pet (kg)</label>
+                        <input type="number" id="petWeight" step="0.1" min="0.5" placeholder="Ex: 10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="petSize">Porte do Pet</label>
+                        <select id="petSize" required>
+                            <option value="" disabled selected>Selecione o porte</option>
+                            <option value="pequeno">Pequeno (Até 10kg)</option>
+                            <option value="medio">Médio (10kg a 25kg)</option>
+                            <option value="grande">Grande (Acima de 25kg)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Calcular Porção Diária</button>
+                </form>
+                <div class="calc-result hidden" id="calcResult">
+                    <h3>Resultado Personalizado</h3>
+                    <p>Seu pet precisa de aproximadamente <strong id="resultAmount">0g</strong> de ração natural por dia, divididas em 2 refeições.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2>O Que Dizem os Tutores</h2>
+                <p>Histórias reais de pets mais saudáveis e felizes com Paw Club</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"A pelagem do meu Golden Retriever mudou completamente depois que começamos com as rações naturais da Paw Club. Atendimento impecável!"</p>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Mariana Souza">
+                        <div>
+                            <strong>Mariana Souza</strong>
+                            <span>Tutora do Bob</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"A cama nuvem é simplesmente maravilhosa. O meu gatinho não quer saber de dormir em outro lugar. Entrega super rápida em casa."</p>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Carlos Eduardo">
+                        <div>
+                            <strong>Carlos Eduardo</strong>
+                            <span>Tutor do Simba</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"A calculadora de ração me ajudou muito a controlar o peso da minha pug. Produtos de primeiríssima linha, recomendo de olhos fechados!"</p>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Beatriz Lima">
+                        <div>
+                            <strong>Beatriz Lima</strong>
+                            <span>Tutora da Mel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACORDEÃO -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+                <p>Tire suas dúvidas sobre nossos produtos e serviços</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Como funciona a entrega expressa?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Para pedidos confirmados até às 14h em dias úteis, realizamos a entrega no mesmo dia no endereço selecionado. Para pedidos após esse horário, a entrega é feita na manhã do dia seguinte.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>As rações naturais precisam de refrigeração?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Nossas embalagens utilizam tecnologia de ponta que preserva todos os nutrientes sem conservantes artificiais. Podem ser mantidas em local fresco e seco até o momento da abertura; após aberto, conservar na geladeira por até 48 horas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Como posso trocar um produto que não serviu?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oferecemos primeira troca totalmente gratuita em até 30 dias após o recebimento. Basta entrar em contato com nosso suporte via WhatsApp para gerarmos o código de postagem reversa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <a href="#" class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.172C10 3.982 8.982 3 7.793 3 6.55 3 5.5 4.05 5.5 5.293c0 1.144.75 2.11 1.707 2.414L8 8.12M14 5.172C14 3.982 15.018 3 16.207 3 17.45 3 18.5 4.05 18.5 5.293c0 1.144-.75 2.11-1.707 2.414L16 8.12M6.5 12C4.5 12 3 13.5 3 15.5c0 2 1.5 3.5 3.5 3.5h11c2 0 3.5-1.5 3.5-3.5 0-2-1.5-3.5-3.5-3.5h-11z"/></svg>
+                    <span>Paw Club</span>
+                </a>
+                <p>Cuidado e afeto em cada detalhe para quem faz parte da sua família.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links Rápidos</h4>
+                <a href="#inicio">Início</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#calculadora">Calculadora</a>
+                <a href="#depoimentos">Depoimentos</a>
+            </div>
+            <div class="footer-contact">
+                <h4>Contato</h4>
+                <p>contato@pawclub.com.br</p>
+                <p>(11) 99888-7766</p>
+                <p>São Paulo, SP</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Paw Club Pet Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CARRINHO LATERAL FUNCIONAL -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="close-cart" id="closeCartBtn" aria-label="Fechar Carrinho">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- Itens inseridos via JS -->
+            <div class="empty-cart-msg" id="emptyCartMsg">Seu carrinho está vazio.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <button class="btn btn-primary btn-full" id="checkoutBtn">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    
+<script>document.addEventListener('DOMContentLoaded', () => {
+
+    // --- FILTRAGEM DO CATÁLOGO ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class de todos
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.getAttribute('data-filter');
+
+            productCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filterValue === 'all' || category === filterValue) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // --- CALCULADORA DE RAÇÃO INTERATIVA ---
+    const calcForm = document.getElementById('calcForm');
+    const calcResult = document.getElementById('calcResult');
+    const resultAmount = document.getElementById('resultAmount');
+
+    if (calcForm) {
+        calcForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const weightInput = document.getElementById('petWeight').value;
+            const sizeInput = document.getElementById('petSize').value;
+
+            // Uso seguro de parseFloat sem NaN
+            const weight = parseFloat(weightInput);
+            
+            if (isNaN(weight) || weight <= 0 || !sizeInput) {
+                alert('Por favor, insira um peso válido e selecione o porte.');
+                return;
+            }
+
+            let multiplier = 0.025; // Padrão 2.5% do peso corporal
+            if (sizeInput === 'pequeno') multiplier = 0.03; // Pets menores gastam mais energia relativa
+            if (sizeInput === 'grande') multiplier = 0.02;
+
+            const dailyGramas = (weight * 1000) * multiplier;
+
+            resultAmount.textContent = `${Math.round(dailyGramas)}g`;
+            calcResult.classList.remove('hidden');
+        });
+    }
+
+    // --- FAQ ACORDEÃO ---
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        if (questionBtn) {
+            questionBtn.addEventListener('click', () => {
+                // Fecha os outros
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove('active');
+                        const otherAnswer = other.querySelector('.faq-answer');
+                        if (otherAnswer) otherAnswer.style.maxHeight = null;
+                    }
+                });
+
+                item.classList.toggle('active');
+                const answer = item.querySelector('.faq-answer');
+                if (answer) {
+                    if (item.classList.contains('active')) {
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                    } else {
+                        answer.style.maxHeight = null;
+                    }
+                }
+            });
+        }
+    });
+
+    // --- CARRINHO LATERAL FUNCIONAL ---
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartCount = document.getElementById('cartCount');
+    const cartBody = document.getElementById('cartBody');
+    const emptyCartMsg = document.getElementById('emptyCartMsg');
+    const cartTotal = document.getElementById('cartTotal');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    let cart = [];
+
+    // Abrir/Fechar Carrinho com addEventListener
+    const toggleCart = () => {
+        if (cartDrawer) cartDrawer.classList.toggle('active');
+        if (cartOverlay) cartOverlay.classList.toggle('active');
+    };
+
+    if (openCartBtn) openCartBtn.addEventListener('click', toggleCart);
+    if (closeCartBtn) closeCartBtn.addEventListener('click', toggleCart);
+    if (cartOverlay) cartOverlay.addEventListener('click', toggleCart);
+
+    // Adicionar item ao carrinho
+    const addToCartBtns = document.querySelectorAll('.add-to-cart');
+
+    addToCartBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const card = e.target.closest('.product-card');
+            if (!card) return;
+            const name = card.getAttribute('data-name');
+            const priceStr = card.getAttribute('data-price');
+            const price = parseFloat(priceStr);
+
+            if (isNaN(price)) return;
+
+            // Verifica se já existe no carrinho
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name,
+                    price,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            
+            // Abre o carrinho automaticamente ao adicionar se estiver fechado
+            if (cartDrawer && !cartDrawer.classList.contains('active')) {
+                toggleCart();
+            }
+        });
+    });
+
+    // Atualizar UI do Carrinho
+    function updateCartUI() {
+        if (!cartBody) return;
+
+        // Limpar corpo do carrinho mantendo estruturado
+        cartBody.innerHTML = '';
+
+        if (cart.length === 0) {
+            if (emptyCartMsg) cartBody.appendChild(emptyCartMsg);
+            if (cartCount) cartCount.textContent = '0';
+            if (cartTotal) cartTotal.textContent = 'R$ 0,00';
+            return;
+        }
+
+        let totalItems = 0;
+        let totalPrice = 0;
+
+        cart.forEach((item, index) => {
+            totalItems += item.quantity;
+            totalPrice += parseFloat(item.price) * parseInt(item.quantity, 10);
+
+            const itemEl = document.createElement('div');
+            itemEl.classList.add('cart-item');
+            itemEl.innerHTML = `
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <span>R$ ${parseFloat(item.price).toFixed(2).replace('.', ',')} (x${item.quantity})</span>
+                </div>
+                <div class="cart-item-actions">
+                    <button class="remove-item" data-index="${index}" aria-label="Remover item">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                </div>
+            `;
+            cartBody.appendChild(itemEl);
+        });
+
+        if (cartCount) cartCount.textContent = totalItems;
+        if (cartTotal) cartTotal.textContent = `R$ ${parseFloat(totalPrice).toFixed(2).replace('.', ',')}`;
+
+        // Ativar botões de remoção com addEventListener
+        const removeBtns = cartBody.querySelectorAll('.remove-item');
+        removeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetBtn = e.target.closest('button');
+                if (!targetBtn) return;
+                const index = parseInt(targetBtn.getAttribute('data-index'), 10);
+                if (!isNaN(index)) {
+                    cart.splice(index, 1);
+                    updateCartUI();
+                }
+            });
+        });
+    }
+
+    // Botão de Finalizar Compra com addEventListener
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Seu carrinho está vazio!');
+                return;
+            }
+            alert('Compra finalizada com sucesso! Agradecemos a preferência na Paw Club.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        });
+    }
+
+});</script></body>
+</html>
