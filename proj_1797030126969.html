@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Arq & Forma | Arquitetura e Interiores de Alto Padrão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+<style>svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+
+:root {
+    --bg-offwhite: #F8F7F4;
+    --concrete: #E2DFD8;
+    --concrete-dark: #8C8880;
+    --wood: #A67C52;
+    --wood-dark: #845F3D;
+    --text-dark: #1A1A1A;
+    --text-muted: #666666;
+    --white: #FFFFFF;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg-offwhite: #121212;
+        --concrete: #2A2A2A;
+        --concrete-dark: #A0A0A0;
+        --wood: #C49A6C;
+        --wood-dark: #E2B888;
+        --text-dark: #F0F0F0;
+        --text-muted: #A0A0A0;
+        --white: #1E1E1E;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg-offwhite: #121212;
+    --concrete: #2A2A2A;
+    --concrete-dark: #A0A0A0;
+    --wood: #C49A6C;
+    --wood-dark: #E2B888;
+    --text-dark: #F0F0F0;
+    --text-muted: #A0A0A0;
+    --white: #1E1E1E;
+}
+
+:root[data-theme="light"] {
+    --bg-offwhite: #F8F7F4;
+    --concrete: #E2DFD8;
+    --concrete-dark: #8C8880;
+    --wood: #A67C52;
+    --wood-dark: #845F3D;
+    --text-dark: #1A1A1A;
+    --text-muted: #666666;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-offwhite);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-offwhite);
+    opacity: 0.95;
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--concrete);
+    transition: var(--transition);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    color: var(--text-dark);
+}
+
+.logo span {
+    color: var(--wood);
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--text-dark);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    color: var(--text-dark);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--wood);
+    color: var(--white);
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cta-nav {
+    background-color: var(--text-dark);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cta-nav:hover {
+    background-color: var(--wood);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* TEMA TOGGLER (ADICIONADO PARA SUPORTAR A ESCOLHA DO TEMA) */
+.theme-switch {
+    background: none;
+    border: 1px solid var(--concrete);
+    color: var(--text-dark);
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.theme-switch:hover {
+    border-color: var(--wood);
+    color: var(--wood);
+}
+
+/* HERO */
+.hero {
+    padding: 160px 0 100px;
+    background-color: var(--bg-offwhite);
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.tagline {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--wood);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-primary {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background-color: var(--wood);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 1px solid var(--text-dark);
+    padding: 14px 28px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-dark);
+    color: var(--white);
+}
+
+.hero-image-wrapper {
+    position: relative;
+}
+
+.hero-image-card {
+    position: relative;
+}
+
+.hero-image-card img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    filter: grayscale(20%);
+}
+
+.floating-badge {
+    position: absolute;
+    bottom: -24px;
+    left: -24px;
+    background-color: var(--white);
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--wood);
+}
+
+.badge-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* PORTFOLIO */
+.portfolio {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 48px;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--concrete);
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-muted);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--text-dark);
+    color: var(--white);
+    border-color: var(--text-dark);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.portfolio-card {
+    background-color: var(--bg-offwhite);
+    border: 1px solid var(--concrete);
+    transition: var(--transition);
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.card-img {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.portfolio-card:hover .card-img img {
+    transform: scale(1.03);
+}
+
+.category-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: rgba(255,255,255,0.9);
+    color: #1A1A1A;
+    padding: 4px 12px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.card-info {
+    padding: 24px;
+}
+
+.card-info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+}
+
+.card-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 16px;
+}
+
+.add-project-btn {
+    width: 100%;
+    background-color: transparent;
+    border: 1px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.add-project-btn:hover {
+    background-color: var(--wood);
+    border-color: var(--wood);
+    color: var(--white);
+}
+
+/* DIFERENCIAIS */
+.diferenciais {
+    padding: 100px 0;
+    background-color: var(--bg-offwhite);
+}
+
+.dif-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.dif-card {
+    background-color: var(--white);
+    padding: 40px 32px;
+    border: 1px solid var(--concrete);
+}
+
+.dif-icon {
+    color: var(--wood);
+    margin-bottom: 24px;
+}
+
+.dif-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.dif-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* SIMULADOR */
+.simulador {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.simulador-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.simulador-info h2 {
+    font-size: 2.25rem;
+    margin-bottom: 16px;
+}
+
+.simulador-info p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.sim-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sim-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.sim-benefits svg {
+    color: var(--wood);
+}
+
+.simulador-card {
+    background-color: var(--bg-offwhite);
+    border: 1px solid var(--concrete);
+    padding: 40px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.form-group select, .form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--concrete);
+    background-color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    outline: none;
+}
+
+.simulador-result {
+    border-top: 1px solid var(--concrete);
+    border-bottom: 1px solid var(--concrete);
+    padding: 16px 0;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.simulador-result span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.simulador-result h3 {
+    font-size: 1.5rem;
+    color: var(--wood-dark);
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* DEPOIMENTOS */
+.depoimentos {
+    padding: 100px 0;
+    background-color: var(--bg-offwhite);
+}
+
+.dep-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.dep-card {
+    background-color: var(--white);
+    padding: 40px;
+    border: 1px solid var(--concrete);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.dep-card p {
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.client-info img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.client-info h4 {
+    font-size: 1rem;
+}
+
+.client-info span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* FAQ */
+.faq {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--concrete);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 24px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.faq-question svg {
+    transition: var(--transition);
+    color: var(--wood);
+}
+
+.faq-item.active .faq-question svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faq-answer p {
+    padding-bottom: 24px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* FOOTER */
+.footer {
+    background-color: var(--text-dark);
+    color: var(--white);
+    padding: 80px 0 30px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 64px;
+    margin-bottom: 60px;
+}
+
+.footer-col .logo {
+    color: var(--white);
+    margin-bottom: 16px;
+    display: inline-block;
+}
+
+.footer-col p {
+    color: var(--concrete-dark);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.social-links a {
+    color: var(--concrete-dark);
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.social-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 30px;
+}
+
+.footer-bottom p {
+    color: var(--concrete-dark);
+    font-size: 0.8rem;
+}
+
+/* CARRINHO LATERAL */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background-color: var(--white);
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+    transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.cart-sidebar.active {
+    right: 0;
+}
+
+.cart-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--concrete);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-dark);
+}
+
+.cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 40px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--concrete);
+}
+
+.cart-item-info h5 {
+    font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 4px;
+}
+
+.cart-item-info span {
+    font-size: 0.85rem;
+    color: var(--wood);
+    font-weight: 600;
+}
+
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.remove-item-btn:hover {
+    color: #cc0000;
+}
+
+.cart-footer {
+    padding: 24px;
+    border-top: 1px solid var(--concrete);
+    background-color: var(--bg-offwhite);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cart-total span {
+    font-size: 0.9rem;
+}
+
+.cart-total strong {
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+}
+
+/* RESPONSIVO */
+@media (max-width: 992px) {
+    .hero-container, .simulador-wrapper, .footer-container, .dep-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .portfolio-grid, .dif-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links, .nav-actions .cta-nav {
+        display: none;
+    }
+    .mobile-menu-btn {
+        display: block;
+    }
+    .portfolio-grid, .dif-grid {
+        grid-template-columns: 1fr;
+    }
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}</style></head>
+<body>
+
+    <!-- NAVBAR FIXA -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">STUDIO <span>ARQ & FORMA</span></a>
+            <nav class="nav-links">
+                <a href="#portfolio">Portfólio</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrinho de projetos">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <button class="cta-nav" onclick="document.getElementById('simulador').scrollIntoView({behavior: 'smooth'})">Iniciar Projeto</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO (2 COLUNAS) -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="tagline">Arquitetura & Design Minimalista</span>
+                <h1>Espaços que moldam a sua essência com sofisticação.</h1>
+                <p>Transformamos visões em projetos arquitetônicos de alto padrão, unindo a sobriedade do concreto, a elegância do off-white e o aconchego da madeira nobre.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn-primary">Explorar Portfólio</a>
+                    <a href="#simulador" class="btn-secondary">Simular Orçamento</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-image-card">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80" alt="Residência Minimalista Arq & Forma">
+                    <div class="floating-badge">
+                        <span class="badge-number">+120</span>
+                        <span class="badge-text">Projetos Executados</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VITRINE COM FILTRO EM JS -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2>Projetos Selecionados</h2>
+                <p>Explore nossa curadoria de obras que definem o novo padrão de viver bem.</p>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="residencial">Residencial</button>
+                <button class="filter-btn" data-filter="comercial">Comercial</button>
+                <button class="filter-btn" data-filter="reformas">Reformas</button>
+            </div>
+
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Card 1 -->
+                <div class="portfolio-card" data-category="residencial">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Casa Horizon">
+                        <span class="category-tag">Residencial</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Residência Horizon</h3>
+                        <p>Alphaville, SP • 650m²</p>
+                        <button class="add-project-btn" data-id="1" data-title="Projeto Residência Horizon" data-price="45000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="portfolio-card" data-category="comercial">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Atelier Lumière">
+                        <span class="category-tag">Comercial</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Atelier Lumière</h3>
+                        <p>Jardins, SP • 320m²</p>
+                        <button class="add-project-btn" data-id="2" data-title="Projeto Comercial Atelier Lumière" data-price="32000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="portfolio-card" data-category="reformas">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="Cobertura Minimal">
+                        <span class="category-tag">Reformas</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Cobertura Minimal</h3>
+                        <p>Ipanema, RJ • 280m²</p>
+                        <button class="add-project-btn" data-id="3" data-title="Reforma Cobertura Minimal" data-price="28000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="portfolio-card" data-category="residencial">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Casa Bosque">
+                        <span class="category-tag">Residencial</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Casa Bosque</h3>
+                        <p>Trancoso, BA • 500m²</p>
+                        <button class="add-project-btn" data-id="4" data-title="Projeto Residencial Casa Bosque" data-price="39000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="portfolio-card" data-category="comercial">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Showroom Vanguarda">
+                        <span class="category-tag">Comercial</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Showroom Vanguarda</h3>
+                        <p>Vila Madalena, SP • 410m²</p>
+                        <button class="add-project-btn" data-id="5" data-title="Showroom Vanguarda" data-price="41000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="portfolio-card" data-category="reformas">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80" alt="Loft Urbano">
+                        <span class="category-tag">Reformas</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Loft Urbano</h3>
+                        <p>Pinheiros, SP • 180m²</p>
+                        <button class="add-project-btn" data-id="6" data-title="Reforma Loft Urbano" data-price="21000">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                            Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="diferenciais" id="diferenciais">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossa Metodologia</h2>
+                <p>O rigor técnico aliado à sensibilidade estética para entregar excelência.</p>
+            </div>
+            <div class="dif-grid">
+                <div class="dif-card">
+                    <div class="dif-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h3>BIM & Realidade Imersiva</h3>
+                    <p>Visualização 100% fidedigna do seu espaço antes mesmo do início da obra física, com óculos VR.</p>
+                </div>
+                <div class="dif-card">
+                    <div class="dif-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <h3>Gestão Turnkey</h3>
+                    <p>Cuidamos de absolutamente tudo: do projeto executivo à entrega das chaves limpas e decoradas.</p>
+                </div>
+                <div class="dif-card">
+                    <div class="dif-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Cronograma Rigoroso</h3>
+                    <p>Prazos estipulados em contrato com multas reversas, garantindo pontualidade absoluta na entrega.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR INTERATIVO DE ORÇAMENTO -->
+    <section class="simulador" id="simulador">
+        <div class="container">
+            <div class="simulador-wrapper">
+                <div class="simulador-info">
+                    <h2>Simulador de Orçamento</h2>
+                    <p>Estime o investimento aproximado para o seu projeto arquitetônico com base na metragem e no padrão desejado.</p>
+                    <ul class="sim-benefits">
+                        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Estimativa instantânea atualizada</li>
+                        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Sem compromisso inicial</li>
+                        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Envio direto para nossa equipe</li>
+                    </ul>
+                </div>
+                <div class="simulador-card">
+                    <form id="orcamentoForm">
+                        <div class="form-group">
+                            <label for="tipoProjeto">Tipo de Projeto</label>
+                            <select id="tipoProjeto" required>
+                                <option value="120">Residencial Alto Padrão (R$ 120/m²)</option>
+                                <option value="150">Comercial / Corporativo (R$ 150/m²)</option>
+                                <option value="90">Reforma Completa (R$ 90/m²)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="metragem">Metragem Quadrada (m²)</label>
+                            <input type="number" id="metragem" min="30" value="200" required>
+                        </div>
+                        <div class="simulador-result">
+                            <span>Investimento Estimado:</span>
+                            <h3 id="resultadoSimulacao">R$ 24.000,00</h3>
+                        </div>
+                        <button type="submit" class="btn-primary full-width">Agendar Reunião com Esta Base</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depoimentos" id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Palavra de Nossos Clientes</h2>
+                <p>Histórias reais de quem transformou sua forma de habitar.</p>
+            </div>
+            <div class="dep-grid">
+                <div class="dep-card">
+                    <p>"O Studio Arq & Forma entendeu perfeitamente nossa busca por minimalismo. O uso da madeira quente quebrou a sobriedade do concreto de forma magistral."</p>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Cláudia M.">
+                        <div>
+                            <h4>Cláudia Martins</h4>
+                            <span>Residência Alphaville</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dep-card">
+                    <p>"Profissionalismo impecável. O projeto comercial entregue elevou o valor percebido da nossa marca perante nossos clientes de alto padrão."</p>
+                    <div class="client-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rodrigo S.">
+                        <div>
+                            <h4>Rodrigo Siqueira</h4>
+                            <span>Diretor Executivo Vanguarda</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACORDEÃO -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Dúvidas Frequentes</h2>
+                <p>Esclarecemos os principais pontos sobre nossa atuação.</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Qual é o prazo médio de desenvolvimento de um projeto?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>O prazo varia conforme a complexidade e metragem, mas projetos residenciais completos levam em média de 60 a 90 dias úteis para a entrega de todas as etapas (anteprojeto, projeto executivo e compatibilizações).</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>O Studio gerencia a execução da obra?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim. Oferecemos o serviço de Gestão Turnkey, onde assumimos total responsabilidade pela contratação de fornecedores, cronograma, controle financeiro e fiscalização in loco.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Como funciona a primeira reunião de briefing?</span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>A primeira reunião pode ser presencial em nosso escritório ou online. Nela, entendemos seu estilo de vida, expectativas, necessidades funcionais e orçamento disponível.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#" class="logo">STUDIO <span>ARQ & FORMA</span></a>
+                <p>Arquitetura contemporânea que transcende tendências.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>Av. Brigadeiro Faria Lima, 4500 - SP</p>
+                <p>contato@studioarqforma.com.br</p>
+                <p>+55 (11) 99888-7766</p>
+            </div>
+            <div class="footer-col">
+                <h4>Redes</h4>
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Studio Arq & Forma. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CARRINHO LATERAL FUNCIONAL -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Seu Carrinho de Projetos</h3>
+            <button class="close-cart" id="closeCartBtn" aria-label="Fechar carrinho">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <p class="empty-cart-msg">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <button class="btn-primary full-width" id="checkoutBtn">Solicitar Orçamento Consolidado</button>
+        </div>
+    </aside>
+
+    
+<script>document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- FILTRAGEM DO PORTFÓLIO ---
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active de todos
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.getAttribute('data-filter');
+
+            portfolioCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filterValue === 'all' || category === filterValue) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // --- SIMULADOR DE ORÇAMENTO COM PARSEFLOAT ---
+    const tipoProjetoSelect = document.getElementById('tipoProjeto');
+    const metragemInput = document.getElementById('metragem');
+    const resultadoSimulacao = document.getElementById('resultadoSimulacao');
+    const orcamentoForm = document.getElementById('orcamentoForm');
+
+    function calcularOrcamento() {
+        const precoMetro = parseFloat(tipoProjetoSelect.value) || 0;
+        const metragem = parseFloat(metragemInput.value) || 0;
+        
+        const total = precoMetro * metragem;
+
+        if (isNaN(total)) {
+            resultadoSimulacao.textContent = 'R$ 0,00';
+            return;
+        }
+
+        resultadoSimulacao.textContent = total.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+    }
+
+    tipoProjetoSelect.addEventListener('change', calcularOrcamento);
+    metragemInput.addEventListener('input', calcularOrcamento);
+    
+    // Executa no load para garantir valor inicial correto
+    calcularOrcamento();
+
+    orcamentoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Simulação enviada com sucesso! Nossa equipe entrará em contato para agendar sua reunião.');
+    });
+
+    // --- ACORDEÃO FAQ ---
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        questionBtn.addEventListener('click', () => {
+            // Fecha os outros
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                }
+            });
+
+            item.classList.toggle('active');
+            const answer = item.querySelector('.faq-answer');
+            
+            if (item.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            } else {
+                answer.style.maxHeight = null;
+            }
+        });
+    });
+
+    // --- CARRINHO LATERAL FUNCIONAL ---
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartBody = document.getElementById('cartBody');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartBadge = document.getElementById('cartBadge');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const addProjectBtns = document.querySelectorAll('.add-project-btn');
+
+    let cart = [];
+    let isCheckingOut = false;
+
+    function openCart() {
+        cartSidebar.classList.add('active');
+        cartOverlay.classList.add('active');
+    }
+
+    function closeCart() {
+        cartSidebar.classList.remove('active');
+        cartOverlay.classList.remove('active');
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function updateCartUI() {
+        cartBody.innerHTML = '';
+
+        if (cart.length === 0) {
+            cartBody.innerHTML = '<p class="empty-cart-msg">Seu carrinho está vazio.</p>';
+            cartBadge.textContent = '0';
+            cartTotal.textContent = 'R$ 0,00';
+            return;
+        }
+
+        let totalGeral = 0;
+        cartBadge.textContent = cart.length;
+
+        cart.forEach((item, index) => {
+            const itemElement = document.createElement('div');
+            itemElement.classList.add('cart-item');
+            
+            const itemPrice = parseFloat(item.price) || 0;
+            totalGeral += itemPrice;
+
+            itemElement.innerHTML = `
+                <div class="cart-item-info">
+                    <h5>${item.title}</h5>
+                    <span>${itemPrice.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                </div>
+                <button class="remove-item-btn" data-index="${index}">Remover</button>
+            `;
+            cartBody.appendChild(itemElement);
+        });
+
+        cartTotal.textContent = totalGeral.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+
+        // Event listener para remover itens
+        const removeBtns = cartBody.querySelectorAll('.remove-item-btn');
+        removeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.getAttribute('data-index'), 10);
+                if (!isNaN(idx)) {
+                    cart.splice(idx, 1);
+                    updateCartUI();
+                }
+            });
+        });
+    }
+
+    addProjectBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const title = btn.getAttribute('data-title');
+            const price = parseFloat(btn.getAttribute('data-price')) || 0;
+
+            cart.push({ id, title, price });
+            updateCartUI();
+            
+            // Abre o carrinho para dar feedback visual imediato
+            if (!cartSidebar.classList.contains('active')) {
+                openCart();
+            }
+        });
+    });
+
+    checkoutBtn.addEventListener('click', () => {
+        if (isCheckingOut) return;
+        
+        if (cart.length === 0) {
+            isCheckingOut = true;
+            alert('Adicione ao menos um projeto ao carrinho antes de solicitar o orçamento.');
+            isCheckingOut = false;
+            return;
+        }
+
+        isCheckingOut = true;
+        alert('Solicitação consolidada enviada com sucesso! Nossos arquitetos entrarão em contato.');
+        cart = [];
+        updateCartUI();
+        closeCart();
+        isCheckingOut = false;
+    });
+
+});</script></body>
+</html>
