@@ -1,0 +1,3065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Club — Experiência Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+<style>svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+svg{max-width:32px!important;max-height:32px!important;}
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #121212;
+    --bg-card: #181818;
+    --accent: #d4af37;
+    --accent-hover: #f3c644;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-color: rgba(212, 175, 55, 0.2);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Correção de posicionamento de seções e cabeçalho fixo */
+section {
+    scroll-margin-top: 90px;
+}
+
+h1, h2, h3, h4, .logo {
+    font-family: 'Cinzel', serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    background: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.logo svg {
+    stroke: var(--accent);
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--accent);
+}
+
+.admin-link-nav {
+    color: var(--accent) !important;
+    font-weight: 600 !important;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cart-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.cart-btn:hover {
+    color: var(--accent);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--accent);
+    color: var(--bg-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--bg-primary);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+}
+
+.btn-outline {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: var(--bg-primary);
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 1001;
+}
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--text-main);
+    transition: var(--transition);
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 5rem;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 70% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
+    z-index: 1;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.badge-tag svg {
+    stroke: var(--accent);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content h1 span {
+    color: var(--accent);
+}
+
+.hero-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    max-width: 540px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+}
+
+.stat p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.hero-image .img-wrapper {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(110%);
+    transition: var(--transition);
+}
+
+.hero-image img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+/* SECTION HEADERS */
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-header h2 span {
+    color: var(--accent);
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* SERVICES / VITRINE */
+.services {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.service-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card:hover {
+    border-color: var(--border-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.service-img {
+    height: 200px;
+    overflow: hidden;
+}
+
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.service-card:hover .service-img img {
+    transform: scale(1.05);
+}
+
+.service-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.service-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    gap: 1rem;
+}
+
+.service-info h3 {
+    font-size: 1.25rem;
+}
+
+.service-price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.service-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1rem;
+}
+
+.service-time {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* BOOKING SECTION (PARTE 5 & 7) */
+.booking-section {
+    padding: 7rem 0;
+    background: var(--bg-primary);
+}
+
+.booking-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    max-width: 900px;
+    margin: 0 auto 3rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.booking-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.booking-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.booking-form select,
+.booking-form input {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.booking-form select:focus,
+.booking-form input:focus {
+    border-color: var(--accent);
+}
+
+.confirmed-appointments-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 2rem;
+}
+
+.confirmed-appointments-wrapper h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.confirmed-appointments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.empty-bookings {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+.booking-item {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.booking-item.cancelled {
+    border-left-color: #ff4d4d;
+    opacity: 0.75;
+}
+
+.booking-item-info strong {
+    color: var(--accent);
+    font-size: 1rem;
+}
+
+.booking-item.cancelled .booking-item-info strong {
+    color: #ff4d4d;
+    text-decoration: line-through;
+}
+
+.booking-item-info p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+}
+
+.booking-item-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.booking-item-badge {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+}
+
+.booking-item-badge.cancelled-badge {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border-color: rgba(255, 77, 77, 0.3);
+}
+
+.cancel-booking-btn {
+    background: none;
+    border: 1px solid #ff4d4d;
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cancel-booking-btn:hover {
+    background: #ff4d4d;
+    color: var(--text-main);
+}
+
+/* PARTE 6 — PAINEL ADMINISTRATIVO */
+.admin-section {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-auth-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 3rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.admin-auth-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.admin-auth-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.admin-login-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-login-form label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.admin-login-form input {
+    background: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.admin-login-form input:focus {
+    border-color: var(--accent);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.admin-dashboard {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.admin-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.admin-welcome h3 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+}
+
+.admin-welcome p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.admin-stat-card {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.admin-stat-card h4 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-stat-card span {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'Cinzel', serif;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+.admin-tab-btn {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 0.6rem 1.25rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.admin-tab-btn:hover, .admin-tab-btn.active {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+.admin-tab-content .admin-pane {
+    display: none;
+}
+
+.admin-tab-content .admin-pane.active {
+    display: block;
+}
+
+.admin-pane h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+    color: var(--text-main);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 0.9rem;
+    min-width: 600px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.admin-table th {
+    background: rgba(212, 175, 55, 0.08);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.admin-table td {
+    color: var(--text-muted);
+}
+
+.admin-table td strong {
+    color: var(--text-main);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.confirmed {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+}
+
+.status-badge.cancelled {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+.admin-action-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.admin-action-btn:hover {
+    text-decoration: underline;
+}
+
+.admin-logs-box {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 1.5rem;
+    max-height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.log-item {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 0.5rem;
+    word-break: break-all;
+}
+
+.log-item span {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.empty-logs {
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* BARBEIROS */
+.barbers {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+}
+
+.barbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.barber-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.barber-card:hover {
+    border-color: var(--border-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.barber-img {
+    height: 320px;
+    overflow: hidden;
+}
+
+.barber-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: var(--transition);
+}
+
+.barber-card:hover .barber-img img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+.barber-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.barber-body h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.25rem;
+}
+
+.barber-role {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.barber-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.barber-specialties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.barber-specialties span {
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--accent);
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+/* GALERIA */
+.gallery {
+    padding: 7rem 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    height: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.gallery-item:hover {
+    border-color: var(--border-color);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+    transition: var(--transition);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+/* FEATURES */
+.features {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem 2rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    border-color: var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* CALCULATOR */
+.calculator {
+    padding: 7rem 0;
+}
+
+.calc-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 4rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.calc-info h2 {
+    font-size: 2.25rem;
+    margin-bottom: 1rem;
+}
+
+.calc-info h2 span {
+    color: var(--accent);
+}
+
+.calc-info p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.calc-perks {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.calc-perks li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.calc-perks svg {
+    stroke: var(--accent);
+}
+
+.calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group select {
+    background: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    padding: 1rem;
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.form-group select:focus {
+    border-color: var(--accent);
+}
+
+.calc-result {
+    background: var(--bg-primary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.calc-result span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.calc-result h3 {
+    font-size: 1.75rem;
+    color: var(--accent);
+}
+
+/* TESTIMONIALS */
+.testimonials {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2.5rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stars {
+    color: var(--accent);
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.25rem;
+}
+
+.testimonial-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.testimonial-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+}
+
+.testimonial-card span {
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+/* FAQ */
+.faq {
+    padding: 7rem 0;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.faq-item {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-item.active {
+    border-color: var(--border-color);
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    padding: 1.5rem;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 1rem;
+}
+
+.faq-question svg {
+    stroke: var(--accent);
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.faq-item.active .faq-question svg {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 1.5rem;
+}
+
+.faq-answer p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    padding-bottom: 1.5rem;
+}
+
+/* PARTE 4 — AVALIAÇÕES E CONTATO */
+.reviews-contact {
+    padding: 7rem 0;
+    background: var(--bg-secondary);
+}
+
+.rc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.rc-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.rc-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+}
+
+.google-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-wrap: wrap;
+}
+
+.g-score {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+    color: var(--accent);
+}
+
+.g-stars {
+    color: var(--accent);
+    letter-spacing: 2px;
+}
+
+.g-total {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.demo-reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.demo-review-item {
+    background: var(--bg-secondary);
+    padding: 1.25rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.dr-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dr-header strong {
+    font-size: 0.95rem;
+}
+
+.dr-header .stars {
+    font-size: 0.85rem;
+    margin-bottom: 0;
+    letter-spacing: 1px;
+}
+
+.demo-review-item p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.quick-faqs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.qfaq-item {
+    background: var(--bg-secondary);
+    padding: 1rem;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent);
+}
+
+.qfaq-item strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.qfaq-item p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.c-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.c-info-item svg {
+    stroke: var(--accent);
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+}
+
+.c-info-item strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.15rem;
+}
+
+.c-info-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.map-placeholder {
+    width: 100%;
+    height: 180px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.map-placeholder:hover {
+    border-color: var(--accent);
+}
+
+.map-overlay-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+/* FOOTER */
+footer {
+    background: var(--bg-primary);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 5rem 0 2rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.footer-col p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* CARRINHO DRAWER */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 100%;
+    max-width: 450px;
+    height: 100%;
+    background: var(--bg-card);
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid var(--border-color);
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-drawer.active {
+    right: 0;
+}
+
+.cart-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    font-size: 1.25rem;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-cart:hover {
+    color: var(--accent);
+}
+
+.cart-items {
+    padding: 2rem;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.empty-cart-msg {
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 1rem;
+}
+
+.cart-item-info h4 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.cart-item-info span {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.cart-item-remove {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.cart-item-remove:hover {
+    color: #ff4d4d;
+}
+
+.cart-footer {
+    padding: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bg-secondary);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.cart-total strong {
+    color: var(--accent);
+    font-size: 1.5rem;
+    font-family: 'Cinzel', serif;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 1rem;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 2rem;
+    }
+    .hero-content h1 {
+        font-size: 2.75rem;
+    }
+    .hero-content p {
+        margin: 0 auto 2rem;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-stats {
+        justify-content: center;
+    }
+    .hero-image {
+        display: none;
+    }
+    .calc-box {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 2rem;
+    }
+    .rc-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Menu mobile otimizado */
+    .nav-menu {
+        position: fixed;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background: var(--bg-primary);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 3rem;
+        gap: 1.5rem;
+        transition: left 0.4s ease;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        overflow-y: auto;
+        z-index: 999;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu a {
+        font-size: 1.1rem;
+    }
+
+    .nav-actions .btn-primary {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .container {
+        padding: 0 1rem;
+    }
+    .booking-card, .admin-auth-card, .admin-dashboard, .rc-card {
+        padding: 1.5rem;
+    }
+}</style></head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                BARBER <span>CLUB</span>
+            </a>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#barbeiros">Barbeiros</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#diferenciais">Clube</a>
+                <a href="#agendamento">Agendamento</a>
+                <a href="#simulador">Simulador</a>
+                <a href="#depoimentos">Depoimentos</a>
+                <a href="#faq">FAQ</a>
+                <a href="#avaliacoes-contato">Avaliações & Contato</a>
+                <a href="#painel-admin" class="admin-link-nav">Painel Admin</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="cart-btn" id="open-cart" aria-label="Abrir carrinho">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <a href="#agendamento" class="btn-primary">Agendar Horário</a>
+            </div>
+            <div class="hamburger" id="hamburger" aria-label="Abrir menu de navegação">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="badge-tag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    The Ultimate Gentleman's Choice
+                </div>
+                <h1>Tradição, Estilo e <br><span>Atitude em Cada Corte</span></h1>
+                <p>Mais que uma barbearia, um clube exclusivo para homens que valorizam a excelência, o bom gosto e um atendimento impecável regado a destilados e charutos.</p>
+                <div class="hero-buttons">
+                    <a href="#agendamento" class="btn-primary">Agendar Agora</a>
+                    <a href="#simulador" class="btn-outline">Simular Experiência</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>+15k</h3>
+                        <p>Cortes Realizados</p>
+                    </div>
+                    <div class="stat">
+                        <h3>4.9</h3>
+                        <p>Avaliação Média</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>Satisfação</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800" alt="Barbearia Premium">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 2 — SERVIÇOS -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos <span>Serviços</span></h2>
+                <p>Cortes, barba e tratamentos exclusivos em cards elegantes</p>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="cabelo">Cabelo</button>
+                <button class="filter-btn" data-filter="barba">Barba</button>
+                <button class="filter-btn" data-filter="combos">Combos & Rituais</button>
+            </div>
+
+            <div class="services-grid" id="services-grid">
+                <!-- Cards injetados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 5 — AGENDAMENTOS -->
+    <section class="booking-section" id="agendamento">
+        <div class="container">
+            <div class="section-header">
+                <h2>Agende seu <span>Horário</span></h2>
+                <p>Escolha serviço, profissional, data e horário para garantir o seu atendimento exclusivo.</p>
+            </div>
+            
+            <div class="booking-card">
+                <form id="booking-form" class="booking-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="booking-service">Selecione o Serviço:</label>
+                            <select id="booking-service" required>
+                                <option value="" disabled selected>Escolha um serviço...</option>
+                                <option value="Corte Clássico Executivo">Corte Clássico Executivo (R$ 45,00)</option>
+                                <option value="Barba Terapia Completa">Barba Terapia Completa (R$ 55,00)</option>
+                                <option value="Combo Master Club">Combo Master Club (R$ 90,00)</option>
+                                <option value="Pigmentação de Barba ou Cabelo">Pigmentação de Barba ou Cabelo (R$ 50,00)</option>
+                                <option value="Hidratação Capilar Express">Hidratação Capilar Express (R$ 40,00)</option>
+                                <option value="VIP Experience / Dia de Noivo">VIP Experience / Dia de Noivo (R$ 180,00)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-barber">Selecione o Profissional:</label>
+                            <select id="booking-barber" required>
+                                <option value="" disabled selected>Escolha um barbeiro...</option>
+                                <option value="Arthur Vance">Arthur Vance (Master Barber)</option>
+                                <option value="Matheus Silva">Matheus Silva (Senior Barber)</option>
+                                <option value="Gabriel Costa">Gabriel Costa (Stylist & Beard Expert)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-date">Data do Atendimento:</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-time">Horário Disponível:</label>
+                            <select id="booking-time" required>
+                                <option value="" disabled selected>Primeiro escolha a data e o barbeiro...</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-name">Seu Nome Completo:</label>
+                            <input type="text" id="client-name" placeholder="Ex: João da Silva" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="client-phone">Seu WhatsApp / Telefone:</label>
+                            <input type="tel" id="client-phone" placeholder="(11) 99999-9999" required>
+                        </div>
+                    </div>
+
+                    <div class="booking-submit-container">
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 1.1rem; font-size: 1.05rem;">Confirmar Agendamento</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PARTE 7 — CANCELAMENTOS: Lista de Agendamentos Confirmados com opção de cancelamento para clientes/admins -->
+            <div class="confirmed-appointments-wrapper">
+                <h3>Meus Agendamentos & Cancelamentos</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Consulte seus horários agendados abaixo e cancele caso necessário. (Integração WhatsApp pronta para disparo).</p>
+                <div id="confirmed-appointments-list" class="confirmed-appointments-list">
+                    <p class="empty-bookings">Nenhum agendamento realizado até o momento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 6 — PAINEL ADMINISTRATIVO -->
+    <section class="admin-section" id="painel-admin">
+        <div class="container">
+            <div class="section-header">
+                <h2>Painel <span>Administrativo</span></h2>
+                <p>Área restrita para gerenciamento do clube, consultas de clientes, horários, serviços e registros.</p>
+            </div>
+
+            <!-- Tela de Login do Admin -->
+            <div id="admin-login-card" class="admin-auth-card">
+                <h3>Acesso Restrito ao Gestor</h3>
+                <p>Insira a senha de administrador para acessar o painel (Senha padrão: <strong>admin123</strong>)</p>
+                <form id="admin-login-form" class="admin-login-form">
+                    <div class="form-group">
+                        <label for="admin-password">Senha de Acesso:</label>
+                        <input type="password" id="admin-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%;">Entrar no Painel</button>
+                </form>
+            </div>
+
+            <!-- Dashboard Protegido -->
+            <div id="admin-dashboard" class="admin-dashboard hidden">
+                <div class="admin-top-bar">
+                    <div class="admin-welcome">
+                        <h3>Bem-vindo, Gestor</h3>
+                        <p>Gerenciamento geral do Barber Club</p>
+                    </div>
+                    <button id="admin-logout-btn" class="btn-outline" style="border-color: #ff4d4d; color: #ff4d4d;">Sair do Painel</button>
+                </div>
+
+                <!-- Estatísticas Rápidas do Admin -->
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <h4>Total de Agendamentos</h4>
+                        <span id="stat-total-bookings">0</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h4>Clientes Cadastrados</h4>
+                        <span id="stat-total-clients">0</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h4>Serviços Ativos</h4>
+                        <span>6</span>
+                    </div>
+                    <div class="admin-stat-card">
+                        <h4>Faturamento Estimado</h4>
+                        <span id="stat-total-revenue">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <!-- Abas de Gerenciamento -->
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="tab-agendamentos">Agendamentos</button>
+                    <button class="admin-tab-btn" data-tab="tab-clientes">Clientes</button>
+                    <button class="admin-tab-btn" data-tab="tab-servicos">Serviços & Preços</button>
+                    <button class="admin-tab-btn" data-tab="tab-registros">Logs / Registros</button>
+                </div>
+
+                <!-- Conteúdo das Abas -->
+                <div class="admin-tab-content">
+                    <!-- Aba Agendamentos -->
+                    <div id="tab-agendamentos" class="admin-pane active">
+                        <h3>Gerenciar Agendamentos e Cancelamentos</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Serviço</th>
+                                        <th>Barbeiro</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-bookings-table-body">
+                                    <tr>
+                                        <td colspan="7" class="text-center">Nenhum agendamento registrado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Clientes -->
+                    <div id="tab-clientes" class="admin-pane">
+                        <h3>Consulta de Clientes</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Cliente</th>
+                                        <th>Telefone / WhatsApp</th>
+                                        <th>Total de Visitas</th>
+                                        <th>Último Serviço</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-clients-table-body">
+                                    <tr>
+                                        <td colspan="4" class="text-center">Nenhum cliente cadastrado.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Serviços -->
+                    <div id="tab-servicos" class="admin-pane">
+                        <h3>Gerenciamento de Serviços e Horários</h3>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">Lista de serviços oficiais oferecidos pelo Barber Club e seus respectivos tempos de duração.</p>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Serviço</th>
+                                        <th>Categoria</th>
+                                        <th>Preço</th>
+                                        <th>Duração</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-services-table-body">
+                                    <!-- Preenchido via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Aba Registros -->
+                    <div id="tab-registros" class="admin-pane">
+                        <h3>Registros de Atividades e Logs</h3>
+                        <div class="admin-logs-box" id="admin-logs-container">
+                            <p class="empty-logs">Nenhuma atividade registrada ainda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 3 — BARBEIROS E GALERIA -->
+    <section class="barbers" id="barbeiros">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos <span>Barbeiros</span></h2>
+                <p>Mestres da tesoura e da navalha prontos para transformar o seu visual</p>
+            </div>
+            <div class="barbers-grid">
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600" alt="Arthur Vance">
+                    </div>
+                    <div class="barber-body">
+                        <h3>Arthur Vance</h3>
+                        <span class="barber-role">Master Barber (Fundador)</span>
+                        <p>Especialista em cortes clássicos executivos, navalha afiada e visagismo masculino.</p>
+                        <div class="barber-specialties">
+                            <span>Fade</span>
+                            <span>Tesoura Clássica</span>
+                            <span>Barba Terapia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600" alt="Matheus Silva">
+                    </div>
+                    <div class="barber-body">
+                        <h3>Matheus Silva</h3>
+                        <span class="barber-role">Senior Barber</span>
+                        <p>Focado em tendências modernas, texturização de fios e barbas estilizadas.</p>
+                        <div class="barber-specialties">
+                            <span>Modern Crop</span>
+                            <span>Pigmentação</span>
+                            <span>Barba Desenhada</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="barber-card">
+                    <div class="barber-img">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=600" alt="Gabriel Costa">
+                    </div>
+                    <div class="barber-body">
+                        <h3>Gabriel Costa</h3>
+                        <span class="barber-role">Stylist & Beard Expert</span>
+                        <p>Reconhecido pela precisão impecável nos acabamentos e rituais de relaxamento.</p>
+                        <div class="barber-specialties">
+                            <span>Pompadour</span>
+                            <span>Toalha Quente</span>
+                            <span>Tratamentos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DE IMAGENS -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <div class="section-header">
+                <h2>Galeria do <span>Clube</span></h2>
+                <p>Conheça o ambiente sofisticado e a atmosfera única do Barber Club</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512838243191-e81e8f66f6fd?auto=format&fit=crop&q=80&w=800" alt="Interior da Barbearia 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=800" alt="Interior da Barbearia 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&q=80&w=800" alt="Interior da Barbearia 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800" alt="Interior da Barbearia 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="features" id="diferenciais">
+        <div class="container">
+            <div class="section-header">
+                <h2>O Padrão <span>Barber Club</span></h2>
+                <p>O que nos torna incomparáveis no mercado</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <h3>Barbeiros Mestres</h3>
+                    <p>Profissionais com mais de 10 anos de experiência em alta tesoura e navalha clássica.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+                    </div>
+                    <h3>Bar & Lounge Exclusivo</h3>
+                    <p>Enquanto aguarda ou durante o atendimento, desfrute de drinks premium e cafés especiais.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <h3>Produtos Importados</h3>
+                    <p>Utilizamos apenas linhas de cosméticos capilares e pomadas importadas de alto padrão.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULADORA / SIMULADOR DO NICHO -->
+    <section class="calculator" id="simulador">
+        <div class="container">
+            <div class="calc-box">
+                <div class="calc-info">
+                    <h2>Simulador de <span>Estilo</span></h2>
+                    <p>Selecione suas preferências e descubra o pacote de serviços perfeito para a sua rotina de cuidados pessoais.</p>
+                    <ul class="calc-perks">
+                        <li>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Atendimento personalizado sem filas
+                        </li>
+                        <li>
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Bebida de cortesia inclusa
+                        </li>
+                    </ul>
+                </div>
+                <div class="calc-form">
+                    <div class="form-group">
+                        <label>Frequência de Visitas:</label>
+                        <select id="calc-freq">
+                            <option value="1">Quinzenal (A cada 15 dias)</option>
+                            <option value="2">Mensal (1 vez por mês)</option>
+                            <option value="3">Ocasional (Eventos especiais)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Serviço Principal Desejado:</label>
+                        <select id="calc-service">
+                            <option value="45">Corte Clássico Executivo (R$ 45)</option>
+                            <option value="55">Barba Terapia com Toalha Quente (R$ 55)</option>
+                            <option value="90">Combo Master (Corte + Barba) (R$ 90)</option>
+                            <option value="150">Dia de Noivo / VIP Experience (R$ 150)</option>
+                        </select>
+                    </div>
+                    <div class="calc-result">
+                        <div>
+                            <span>Investimento Estimado:</span>
+                            <h3 id="calc-total">R$ 90,00</h3>
+                        </div>
+                        <button class="btn-primary" id="calc-add-cart">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="testimonials" id="depoimentos">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que dizem os <span>Membros</span></h2>
+                <p>Relatos de quem já vive a nossa experiência</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"O ambiente é sensacional. O atendimento com o whisky de cortesia e o corte impecável fazem toda a diferença na minha rotina corporativa."</p>
+                    <h4>Dr. Marcelo Silveira</h4>
+                    <span>Cirurgião Plástico</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Melhor barbearia da cidade, sem dúvidas. Os produtos para barba são de primeirísima linha e o cuidado com a navalha é exemplar."</p>
+                    <h4>Rodrigo Mendonça</h4>
+                    <span>Empresário</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fiz meu Dia de Noivo lá e foi simplesmente perfeito. Equipe super atenciosa, ambiente sofisticado e fotos incríveis."</p>
+                    <h4>Lucas Vasconcelos</h4>
+                    <span>Arquiteto</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACORDEÃO -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas <span>Frequentes</span></h2>
+                <p>Tire suas dúvidas sobre o Barber Club</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Preciso agendar horário com antecedência?
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim, recomendamos o agendamento prévio pelo nosso site ou aplicativo para garantir o seu horário com o seu barbeiro favorito, embora aceitemos encaixes conforme disponibilidade do lounge.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        As bebidas do bar estão inclusas no valor?
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim! Oferecemos uma bebida de cortesia por atendimento (cervejas artesanais selecionadas, cafés especiais ou whisky da casa).</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Quais formas de pagamento são aceitas?
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Aceitamos todos os cartões de crédito e débito, Pix, dinheiro e também possuímos planos mensais de assinatura para membros recorrentes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 4 — AVALIAÇÕES E CONTATO -->
+    <section class="reviews-contact" id="avaliacoes-contato">
+        <div class="container">
+            <div class="section-header">
+                <h2>Avaliações e <span>Contato</span></h2>
+                <p>Confira a reputação do nosso clube, tire suas dúvidas finais e venha nos visitar</p>
+            </div>
+            
+            <div class="rc-grid">
+                <!-- Coluna de Avaliações Demonstrativas e FAQ Adicional -->
+                <div class="rc-left">
+                    <div class="rc-card">
+                        <h3>Avaliações Demonstrativas do Google</h3>
+                        <div class="google-rating-summary">
+                            <span class="g-score">4.9</span>
+                            <div class="g-stars">★★★★★</div>
+                            <span class="g-total">Baseado em +850 avaliações</span>
+                        </div>
+                        <div class="demo-reviews-list">
+                            <div class="demo-review-item">
+                                <div class="dr-header">
+                                    <strong>Eduardo F.</strong>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                                <p>"Atendimento impecável! O Arthur é um artista com a navalha. O ambiente do clube e o whisky de boas-vindas dão um toque único."</p>
+                            </div>
+                            <div class="demo-review-item">
+                                <div class="dr-header">
+                                    <strong>Bruno Henrique</strong>
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                                <p>"Melhor relação custo-benefício para quem preza por visual alinhado na semana. Sou membro há mais de um ano e não troco por nada."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rc-card" style="margin-top: 2rem;">
+                        <h3>Dúvidas Frequentes Rápidas</h3>
+                        <div class="quick-faqs">
+                            <div class="qfaq-item">
+                                <strong>Possui estacionamento próprio?</strong>
+                                <p>Sim, dispomos de manobrista gratuito e seguro na porta para todos os membros e clientes.</p>
+                            </div>
+                            <div class="qfaq-item">
+                                <strong>Posso levar convidados para o lounge?</strong>
+                                <p>Com certeza! Seus convidados são bem-vindos para aguardar no bar com você.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna de Contato, Localização e Redes -->
+                <div class="rc-right">
+                    <div class="rc-card contact-box">
+                        <h3>Informações de Contato & Localização</h3>
+                        <div class="contact-info-list">
+                            <div class="c-info-item">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <div>
+                                    <strong>Endereço do Clube</strong>
+                                    <p>Av. Brigadeiro Luís Antônio, 1000 - Bela Vista, São Paulo - SP</p>
+                                </div>
+                            </div>
+                            <div class="c-info-item">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <div>
+                                    <strong>Telefone / WhatsApp</strong>
+                                    <p>(11) 99999-9999 / (11) 3333-4444</p>
+                                </div>
+                            </div>
+                            <div class="c-info-item">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <div>
+                                    <strong>E-mail Comercial</strong>
+                                    <p>contato@barberclub.com.br</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-placeholder">
+                            <div class="map-overlay-text">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                <span>Ver Localização no Google Maps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-col">
+                <a href="#inicio" class="logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    BARBER <span>CLUB</span>
+                </a>
+                <p>Elevando o padrão da barbearia clássica moderna com sofisticação e excelência.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Horário de Funcionamento</h4>
+                <p>Segunda à Sexta: 09h às 20h</p>
+                <p>Sábado: 09h às 18h</p>
+                <p>Domingo: Fechado</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p>Av. Brigadeiro Luís Antônio, 1000 - SP</p>
+                <p>Telefone: (11) 99999-9999</p>
+                <p>contato@barberclub.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Barber Club. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- CARRINHO LATERAL FUNCIONAL -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Seu Agendamento / Carrinho</h3>
+            <button class="close-cart" id="close-cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Itens dinâmicos -->
+            <p class="empty-cart-msg">Seu carrinho está vazio.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <strong id="cart-total-price">R$ 0,00</strong>
+            </div>
+            <button class="btn-primary checkout-btn" id="checkout-btn">Finalizar Agendamento</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT MOBILE MENU -->
+    
+<script>document.addEventListener('DOMContentLoaded', () => {
+    // DADOS DOS SERVIÇOS (VITRINE)
+    const servicesData = [
+        {
+            id: 1,
+            title: "Corte Clássico Executivo",
+            category: "cabelo",
+            price: 45.00,
+            time: "30 min",
+            description: "Corte tesoura ou máquina alinhado com perfil executivo e acabamento na navalha.",
+            image: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+            id: 2,
+            title: "Barba Terapia Completa",
+            category: "barba",
+            price: 55.00,
+            time: "40 min",
+            description: "Toalha quente, óleos essenciais, modelagem com navalha e balm hidratante finalizador.",
+            image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+            id: 3,
+            title: "Combo Master Club",
+            category: "combos",
+            price: 90.00,
+            time: "1h 10min",
+            description: "O ritual definitivo: Corte executivo + Barba terapia com direito a drink de cortesia.",
+            image: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+            id: 4,
+            title: "Pigmentação de Barba ou Cabelo",
+            category: "cabelo",
+            price: 50.00,
+            time: "30 min",
+            description: "Disfarce de fios brancos ou preenchimento de falhas com efeito natural e duradouro.",
+            image: "https://images.unsplash.com/photo-1512838243191-e81e8f66f6fd?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+            id: 5,
+            title: "Hidratação Capilar Express",
+            category: "cabelo",
+            price: 40.00,
+            time: "20 min",
+            description: "Tratamento profundo com produtos importados para revitalização e brilho dos fios.",
+            image: "https://images.unsplash.com/photo-1532710093739-9470acff878f?auto=format&fit=crop&q=80&w=600"
+        },
+        {
+            id: 6,
+            title: "VIP Experience / Dia de Noivo",
+            category: "combos",
+            price: 180.00,
+            time: "2h 30min",
+            description: "Corte, barba, limpeza de pele facial, sobrancelha, massagem relaxante e kit welcome drink.",
+            image: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&q=80&w=600"
+        }
+    ];
+
+    // ESTADO DO CARRINHO, AGENDAMENTOS E LOGS (Fonte única de dados compartilhada entre cliente e painel admin)
+    let cart = [];
+    let confirmedBookings = [];
+    let systemLogs = [];
+
+    // ELEMENTOS DO DOM
+    const navbar = document.getElementById('navbar');
+    const servicesGrid = document.getElementById('services-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const openCartBtn = document.getElementById('open-cart');
+    const closeCartBtn = document.getElementById('close-cart');
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartCountBadge = document.getElementById('cart-count');
+    const cartTotalPrice = document.getElementById('cart-total-price');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    // SCROLL NAVBAR EFFECT
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // MENU MOBILE FUNCIONAMENTO CORRETO
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    const navLinks = document.querySelectorAll('.nav-menu a');
+
+    if (hamburger && navMenu) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    }
+
+    // ADICIONAR LOG AO SISTEMA ADMIN
+    function addLog(action, details) {
+        const timestamp = new Date().toLocaleTimeString('pt-BR');
+        systemLogs.unshift({ timestamp, action, details });
+        updateAdminLogsUI();
+    }
+
+    // RENDERIZAR VITRINE DE SERVIÇOS
+    function renderServices(filter = 'all') {
+        servicesGrid.innerHTML = '';
+        
+        const filtered = filter === 'all' 
+            ? servicesData 
+            : servicesData.filter(item => item.category === filter);
+
+        filtered.forEach(service => {
+            const card = document.createElement('div');
+            card.classList.add('service-card');
+            card.innerHTML = `
+                <div class="service-img">
+                    <img src="${service.image}" alt="${service.title}">
+                </div>
+                <div class="service-body">
+                    <div class="service-info">
+                        <h3>${service.title}</h3>
+                        <span class="service-price">R$ ${service.price.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <p>${service.description}</p>
+                    <div class="service-footer">
+                        <span class="service-time">⏱ ${service.time}</span>
+                        <button class="btn-primary add-to-cart-btn" data-id="${service.id}">Agendar</button>
+                    </div>
+                </div>
+            `;
+            servicesGrid.appendChild(card);
+        });
+
+        // Adicionar eventos aos botões recém criados
+        document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                addToCart(id);
+            });
+        });
+    }
+
+    // FILTRO DE SERVIÇOS
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            const filter = e.target.getAttribute('data-filter');
+            renderServices(filter);
+        });
+    });
+
+    // ADICIONAR AO CARRINHO
+    function addToCart(id) {
+        const service = servicesData.find(item => item.id === id);
+        if (service) {
+            cart.push(service);
+            updateCartUI();
+            openCart();
+            addLog('Carrinho', `Serviço "${service.title}" adicionado ao carrinho.`);
+        }
+    }
+
+    // REMOVER DO CARRINHO
+    function removeFromCart(index) {
+        const removed = cart[index];
+        cart.splice(index, 1);
+        updateCartUI();
+        if(removed) {
+            addLog('Carrinho', `Serviço "${removed.title}" removido do carrinho.`);
+        }
+    }
+
+    // ATUALIZAR UI DO CARRINHO (Com uso seguro de parseFloat e sem NaN)
+    function updateCartUI() {
+        cartCountBadge.textContent = cart.length;
+        
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<p class="empty-cart-msg">Seu carrinho está vazio.</p>';
+            cartTotalPrice.textContent = 'R$ 0,00';
+            return;
+        }
+
+        cartItemsContainer.innerHTML = '';
+        let total = 0;
+
+        cart.forEach((item, index) => {
+            const priceNum = parseFloat(item.price);
+            if (!isNaN(priceNum)) {
+                total += priceNum;
+            }
+
+            const cartItemEl = document.createElement('div');
+            cartItemEl.classList.add('cart-item');
+            cartItemEl.innerHTML = `
+                <div class="cart-item-info">
+                    <h4>${item.title}</h4>
+                    <span>R$ ${priceNum.toFixed(2).replace('.', ',')}</span>
+                </div>
+                <button class="cart-item-remove" data-index="${index}">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                </button>
+            `;
+            cartItemsContainer.appendChild(cartItemEl);
+        });
+
+        cartTotalPrice.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+        // Eventos para remover itens
+        document.querySelectorAll('.cart-item-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const index = parseInt(e.currentTarget.getAttribute('data-index'));
+                removeFromCart(index);
+            });
+        });
+    }
+
+    // ABRIR / FECHAR CARRINHO
+    function openCart() {
+        cartDrawer.classList.add('active');
+        cartOverlay.classList.add('active');
+    }
+
+    function closeCart() {
+        cartDrawer.classList.remove('active');
+        cartOverlay.classList.remove('active');
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    // FINALIZAR AGENDAMENTO
+    checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+            alert('Seu carrinho está vazio. Adicione um serviço para agendar.');
+            return;
+        }
+        alert('Redirecionando para o WhatsApp / Sistema de Agendamento Seguro...');
+        addLog('Checkout', `Carrinho finalizado com ${cart.length} itens.`);
+        cart = [];
+        updateCartUI();
+        closeCart();
+    });
+
+    // PARTE 5 & 7 — SISTEMA DE AGENDAMENTOS E CANCELAMENTOS
+    const bookingForm = document.getElementById('booking-form');
+    const bookingBarber = document.getElementById('booking-barber');
+    const bookingDate = document.getElementById('booking-date');
+    const confirmedAppointmentsList = document.getElementById('confirmed-appointments-list');
+
+    // Definir data mínima como hoje
+    const todayStr = new Date().toISOString().split('T')[0];
+    bookingDate.min = todayStr;
+
+    bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const service = document.getElementById('booking-service').value;
+        const barber = bookingBarber.value;
+        const date = bookingDate.value;
+        const time = document.getElementById('booking-time').value;
+        const clientName = document.getElementById('client-name').value;
+        const clientPhone = document.getElementById('client-phone').value;
+
+        // Validação de horário duplicado para o mesmo barbeiro na mesma data e horário (apenas para agendamentos ativos)
+        const isDuplicate = confirmedBookings.some(booking => 
+            booking.status === 'Confirmado' && booking.barber === barber && booking.date === date && booking.time === time
+        );
+
+        if (isDuplicate) {
+            alert(`Atenção: O profissional ${barber} já possui um agendamento confirmado para o dia ${date.split('-').reverse().join('/')} às ${time}. Por favor, escolha outro horário ou profissional.`);
+            addLog('Conflito', `Tentativa de agendamento duplicado para ${barber} em ${date} às ${time}.`);
+            return;
+        }
+
+        const newBooking = { 
+            id: Date.now(), 
+            service, 
+            barber, 
+            date, 
+            time, 
+            clientName, 
+            clientPhone,
+            status: 'Confirmado',
+            cancelledAt: null 
+        };
+        confirmedBookings.push(newBooking);
+
+        renderBookings();
+        updateAdminDashboard();
+        addLog('Agendamento', `Novo agendamento: ${clientName} com ${barber} (${service}) em ${date} às ${time}.`);
+
+        // Preparação / Simulação da integração futura com WhatsApp (Mensagem de Confirmação)
+        const whatsappMsg = `Olá ${clientName}, seu agendamento no Barber Club para o serviço ${service} com o profissional ${barber} na data ${date.split('-').reverse().join('/')} às ${time} foi confirmado com sucesso!`;
+        console.log("WhatsApp Integration Ready -> Enviar para:", clientPhone, "| Mensagem:", whatsappMsg);
+
+        alert(`Agendamento confirmado com sucesso, ${clientName}! O barbeiro ${barber} aguarda você em ${date.split('-').reverse().join('/')} às ${time}.`);
+        bookingForm.reset();
+    });
+
+    function renderBookings() {
+        if (confirmedBookings.length === 0) {
+            confirmedAppointmentsList.innerHTML = '<p class="empty-bookings">Nenhum agendamento realizado até o momento.</p>';
+            return;
+        }
+
+        confirmedAppointmentsList.innerHTML = '';
+        confirmedBookings.forEach((b, index) => {
+            const formattedDate = b.date.split('-').reverse().join('/');
+            const item = document.createElement('div');
+            item.classList.add('booking-item');
+            if (b.status === 'Cancelado') {
+                item.classList.add('cancelled');
+            }
+
+            let rightContent = '';
+            if (b.status === 'Confirmado') {
+                rightContent = `
+                    <div class="booking-item-badge">
+                        📅 ${formattedDate} às ${b.time}
+                    </div>
+                    <button class="cancel-booking-btn" onclick="window.cancelClientBooking(${index})">Cancelar</button>
+                `;
+            } else {
+                rightContent = `
+                    <div class="booking-item-badge cancelled-badge">
+                        ❌ Cancelado em ${b.cancelledAt}
+                    </div>
+                `;
+            }
+
+            item.innerHTML = `
+                <div class="booking-item-info">
+                    <strong>${b.service}</strong>
+                    <p>Cliente: ${b.clientName} | Barbeiro: ${b.barber} | Status: <span style="color: ${b.status === 'Confirmado' ? 'var(--accent)' : '#ff4d4d'}; font-weight: 600;">${b.status}</span></p>
+                </div>
+                <div class="booking-item-right">
+                    ${rightContent}
+                </div>
+            `;
+            confirmedAppointmentsList.appendChild(item);
+        });
+    }
+
+    // Função global para permitir que clientes cancelem seus agendamentos mantendo o registro como "Cancelado"
+    window.cancelClientBooking = function(index) {
+        const booking = confirmedBookings[index];
+        if (!booking || booking.status === 'Cancelado') return;
+
+        const cancelTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' de ' + new Date().toLocaleDateString('pt-BR');
+        
+        booking.status = 'Cancelado';
+        booking.cancelledAt = cancelTime;
+
+        renderBookings();
+        updateAdminDashboard();
+
+        addLog('Cancelamento', `Agendamento de ${booking.clientName} (${booking.service}) alterado para "Cancelado". Registrado em ${cancelTime}.`);
+        
+        // Preparação futura WhatsApp para aviso de cancelamento
+        const cancelWhatsappMsg = `Olá ${booking.clientName}, seu agendamento para ${booking.service} em ${booking.date.split('-').reverse().join('/')} às ${booking.time} foi cancelado com sucesso.`;
+        console.log("WhatsApp Cancellation Ready -> Enviar para:", booking.clientPhone, "| Mensagem:", cancelWhatsappMsg);
+
+        alert('Agendamento cancelado com sucesso. O status foi atualizado e registrado no painel administrativo.');
+    };
+
+    // PARTE 6 — PAINEL ADMINISTRATIVO (Lógica de autenticação, tabelas e estatísticas)
+    const adminLoginForm = document.getElementById('admin-login-form');
+    const adminPasswordInput = document.getElementById('admin-password');
+    const adminLoginCard = document.getElementById('admin-login-card');
+    const adminDashboard = document.getElementById('admin-dashboard');
+    const adminLogoutBtn = document.getElementById('admin-logout-btn');
+
+    // Abas do Painel
+    const adminTabBtns = document.querySelectorAll('.admin-tab-btn');
+    const adminPanes = document.querySelectorAll('.admin-pane');
+
+    // Estatísticas Admin
+    const statTotalBookings = document.getElementById('stat-total-bookings');
+    const statTotalClients = document.getElementById('stat-total-clients');
+    const statTotalRevenue = document.getElementById('stat-total-revenue');
+
+    // Tabelas Admin
+    const adminBookingsTableBody = document.getElementById('admin-bookings-table-body');
+    const adminClientsTableBody = document.getElementById('admin-clients-table-body');
+    const adminServicesTableBody = document.getElementById('admin-services-table-body');
+    const adminLogsContainer = document.getElementById('admin-logs-container');
+
+    // Login Admin
+    adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pass = adminPasswordInput.value;
+        if (pass === 'admin123') {
+            adminLoginCard.classList.add('hidden');
+            adminDashboard.classList.remove('hidden');
+            updateAdminDashboard();
+            addLog('Admin', 'Gestor acessou o Painel Administrativo.');
+            adminPasswordInput.value = '';
+        } else {
+            alert('Senha incorreta! Utilize "admin123" para acessar o painel.');
+            addLog('Admin', 'Tentativa de login com senha incorreta no painel.');
+        }
+    });
+
+    // Logout Admin
+    adminLogoutBtn.addEventListener('click', () => {
+        adminDashboard.classList.add('hidden');
+        adminLoginCard.classList.remove('hidden');
+        addLog('Admin', 'Gestor encerrou a sessão do painel.');
+    });
+
+    // Navegação entre abas do Admin
+    adminTabBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            adminTabBtns.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            
+            const targetTab = e.target.getAttribute('data-tab');
+            adminPanes.forEach(pane => {
+                pane.classList.remove('active');
+                if (pane.id === targetTab) {
+                    pane.classList.add('active');
+                }
+            });
+        });
+    });
+
+    // Atualizar Dados e Tabelas do Dashboard (Usa a mesma fonte de dados `confirmedBookings`)
+    function updateAdminDashboard() {
+        // Estatísticas (considera total de agendamentos criados)
+        statTotalBookings.textContent = confirmedBookings.length;
+
+        // Clientes únicos baseados em telefones ou nomes e cálculo de receita (somente de agendamentos confirmados)
+        const uniqueClients = {};
+        let estimatedRevenue = 0;
+
+        confirmedBookings.forEach(b => {
+            const clientKey = b.clientPhone || b.clientName;
+            if (!uniqueClients[clientKey]) {
+                uniqueClients[clientKey] = { name: b.clientName, phone: b.clientPhone, visits: 0, lastService: b.service };
+            }
+            if (b.status === 'Confirmado') {
+                uniqueClients[clientKey].visits++;
+                uniqueClients[clientKey].lastService = b.service;
+
+                const matchedService = servicesData.find(s => s.title === b.service);
+                if (matchedService) {
+                    estimatedRevenue += matchedService.price;
+                } else {
+                    estimatedRevenue += 45;
+                }
+            }
+        });
+
+        statTotalClients.textContent = Object.keys(uniqueClients).length;
+        statTotalRevenue.textContent = `R$ ${estimatedRevenue.toFixed(2).replace('.', ',')}`;
+
+        // Tabela de Agendamentos (Admin) - Mostra todos, incluindo os cancelados com data e hora registradas
+        if (confirmedBookings.length === 0) {
+            adminBookingsTableBody.innerHTML = `<tr><td colspan="7" class="text-center">Nenhum agendamento registrado.</td></tr>`;
+        } else {
+            adminBookingsTableBody.innerHTML = '';
+            confirmedBookings.forEach((b, index) => {
+                const tr = document.createElement('tr');
+                const isCancelled = b.status === 'Cancelado';
+                
+                let actionCell = '';
+                if (isCancelled) {
+                    actionCell = `<span style="color: var(--text-muted); font-size: 0.85k;">Cancelado em: ${b.cancelledAt}</span>`;
+                } else {
+                    actionCell = `<button class="admin-action-btn" onclick="window.cancelAdminBooking(${index})">Cancelar</button>`;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${b.clientName}</strong><br><small style="color:var(--text-muted);">${b.clientPhone}</small></td>
+                    <td>${b.service}</td>
+                    <td>${b.barber}</td>
+                    <td>${b.date.split('-').reverse().join('/')}</td>
+                    <td>${b.time}</td>
+                    <td><span class="status-badge ${isCancelled ? 'cancelled' : 'confirmed'}">${b.status}</span></td>
+                    <td>${actionCell}</td>
+                `;
+                adminBookingsTableBody.appendChild(tr);
+            });
+        }
+
+        // Tabela de Clientes (Admin)
+        const clientsArray = Object.values(uniqueClients);
+        if (clientsArray.length === 0) {
+            adminClientsTableBody.innerHTML = `<tr><td colspan="4" class="text-center">Nenhum cliente cadastrado.</td></tr>`;
+        } else {
+            adminClientsTableBody.innerHTML = '';
+            clientsArray.forEach(c => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${c.name}</strong></td>
+                    <td>${c.phone || 'Não informado'}</td>
+                    <td>${c.visits} visita(s)</td>
+                    <td>${c.lastService}</td>
+                `;
+                adminClientsTableBody.appendChild(tr);
+            });
+        }
+
+        // Tabela de Serviços (Admin)
+        adminServicesTableBody.innerHTML = '';
+        servicesData.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${s.title}</strong><br><small style="color:var(--text-muted);">${s.description}</small></td>
+                <td><span style="text-transform: uppercase; font-size: 0.75rem; background: rgba(212,175,55,0.1); padding: 0.2rem 0.5rem; border-radius: 4px; color: var(--accent);">${s.category}</span></td>
+                <td>R$ ${s.price.toFixed(2).replace('.', ',')}</td>
+                <td>⏱ ${s.time}</td>
+            `;
+            adminServicesTableBody.appendChild(tr);
+        });
+    }
+
+    // Função global para cancelar agendamento via Admin (mantendo o registro e alterando para "Cancelado")
+    window.cancelAdminBooking = function(index) {
+        const booking = confirmedBookings[index];
+        if (!booking || booking.status === 'Cancelado') return;
+
+        const cancelTime = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + ' de ' + new Date().toLocaleDateString('pt-BR');
+        
+        booking.status = 'Cancelado';
+        booking.cancelledAt = cancelTime;
+
+        renderBookings();
+        updateAdminDashboard();
+
+        addLog('Admin', `Agendamento de ${booking.clientName} (${booking.service}) alterado para "Cancelado" pelo gestor. Registrado em ${cancelTime}.`);
+        alert('Agendamento cancelado com sucesso e registrado no painel.');
+    };
+
+    // Atualizar Logs no Painel
+    function updateAdminLogsUI() {
+        if (systemLogs.length === 0) {
+            adminLogsContainer.innerHTML = '<p class="empty-logs">Nenhuma atividade registrada ainda.</p>';
+            return;
+        }
+
+        adminLogsContainer.innerHTML = '';
+        systemLogs.forEach(log => {
+            const div = document.createElement('div');
+            div.classList.add('log-item');
+            div.innerHTML = `[${log.timestamp}] <span>[${log.action}]</span> — ${log.details}`;
+            adminLogsContainer.appendChild(div);
+        });
+    }
+
+    // SIMULADOR / CALCULADORA DO NICHO
+    const calcFreq = document.getElementById('calc-freq');
+    const calcService = document.getElementById('calc-service');
+    const calcTotal = document.getElementById('calc-total');
+    const calcAddCart = document.getElementById('calc-add-cart');
+
+    function updateCalculator() {
+        const freqMultiplier = parseInt(calcFreq.value);
+        const servicePrice = parseFloat(calcService.value);
+        
+        if (!isNaN(freqMultiplier) && !isNaN(servicePrice)) {
+            const multiplier = freqMultiplier === 1 ? 2 : 1;
+            const totalEstimated = servicePrice * multiplier;
+            calcTotal.textContent = `R$ ${totalEstimated.toFixed(2).replace('.', ',')}`;
+        }
+    }
+
+    calcFreq.addEventListener('change', updateCalculator);
+    calcService.addEventListener('change', updateCalculator);
+
+    calcAddCart.addEventListener('click', () => {
+        const serviceText = calcService.options[calcService.selectedIndex].text;
+        const priceValue = parseFloat(calcService.value);
+        
+        const simTitle = `Simulador: ${serviceText.split('(')[0].trim()}`;
+        cart.push({
+            title: simTitle,
+            price: priceValue
+        });
+        
+        updateCartUI();
+        openCart();
+        addLog('Simulador', `Pacote "${simTitle}" adicionado via simulador de estilo.`);
+    });
+
+    // FAQ ACORDEÃO
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+        const questionBtn = item.querySelector('.faq-question');
+        questionBtn.addEventListener('click', () => {
+            const currentlyActive = document.querySelector('.faq-item.active');
+            if (currentlyActive && currentlyActive !== item) {
+                currentlyActive.classList.remove('active');
+                currentlyActive.querySelector('.faq-answer').style.maxHeight = null;
+            }
+
+            item.classList.toggle('active');
+            const answer = item.querySelector('.faq-answer');
+            if (item.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            } else {
+                answer.style.maxHeight = null;
+            }
+        });
+    });
+
+    // INICIALIZAÇÃO
+    renderServices('all');
+    updateCalculator();
+    addLog('Sistema', 'Barber Club inicializado com sucesso.');
+});</script></body>
+</html>
