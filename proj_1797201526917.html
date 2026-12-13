@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Club | Experiência Premium & Barbearia Moderna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>svg{max-width:32px!important;max-height:32px!important;}
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    background-color: #0c0c0c;
+    color: #e5e5e5;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0c0c0c;
+}
+::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #d4af37;
+}
+
+/* Animações e Transições suaves */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Efeitos de brilho e glassmorphism */
+.glass-panel {
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}</style></head>
+<body class="bg-[#0c0c0c] text-[#e5e5e5] font-['Montserrat',sans-serif] antialiased selection:bg-[#d4af37] selection:text-black overflow-x-hidden">
+
+    <!-- Navbar Fixa -->
+    <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-[#0c0c0c]/90 backdrop-blur-md border-b border-[#262626]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#d4af37] to-[#aa8c2c] flex items-center justify-center text-black font-bold text-xl shadow-lg shadow-[#d4af37]/20 group-hover:scale-105 transition-transform">
+                    BC
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-['Playfair_Display'] font-bold text-xl tracking-wider text-white">BARBER CLUB</span>
+                    <span class="text-[10px] tracking-[0.3em] text-[#d4af37] uppercase font-semibold">Social Club</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#inicio" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Início</a>
+                <a href="#servicos" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Serviços</a>
+                <a href="#equipe" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Barbeiros</a>
+                <a href="#galeria" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Galeria</a>
+                <a href="#simulador" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Simulador</a>
+                <a href="#avaliacoes" class="text-sm font-medium hover:text-[#d4af37] transition-colors">Avaliações</a>
+                <a href="#faq" class="text-sm font-medium hover:text-[#d4af37] transition-colors">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <!-- Botão Carrinho / Meus Agendamentos -->
+                <button id="btn-cart" class="relative p-2.5 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] transition-colors group" title="Ver Agendamentos / Carrinho">
+                    <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5m8 2V5m-9 4h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span id="cart-counter" class="absolute -top-1.5 -right-1.5 bg-[#d4af37] text-black font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center shadow-md">0</span>
+                </button>
+
+                <a href="#agendamento" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] text-black font-bold text-sm tracking-wide shadow-lg shadow-[#d4af37]/20 hover:opacity-90 transition-opacity">
+                    Agendar Horário
+                </a>
+
+                <!-- Botão Admin -->
+                <button id="btn-open-admin" class="p-2.5 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] transition-colors text-xs font-semibold text-[#d4af37] flex items-center gap-1.5" title="Painel Administrativo">
+                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="hidden lg:inline">Admin</span>
+                </button>
+
+                <!-- Menu Mobile Toggle -->
+                <button id="menu-toggle" class="md:hidden p-2 text-white">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#111] border-b border-[#222] px-6 py-4 flex flex-col gap-4">
+            <a href="#inicio" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Início</a>
+            <a href="#servicos" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Serviços</a>
+            <a href="#equipe" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Barbeiros</a>
+            <a href="#galeria" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Galeria</a>
+            <a href="#simulador" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Simulador</a>
+            <a href="#avaliacoes" class="mobile-link text-sm font-medium hover:text-[#d4af37]">Avaliações</a>
+            <a href="#faq" class="mobile-link text-sm font-medium hover:text-[#d4af37]">FAQ</a>
+            <a href="#agendamento" class="mobile-link w-full text-center py-2.5 rounded-xl bg-[#d4af37] text-black font-bold text-sm">Agendar Horário</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section (2 Colunas) -->
+        <section id="inicio" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+            <!-- Background Glows -->
+            <div class="absolute top-1/4 left-10 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#d4af37]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Coluna Esquerda: Textos e CTAs -->
+                    <div class="lg:col-span-7 flex flex-col gap-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1a1a1a] border border-[#333] self-center lg:self-start">
+                            <span class="w-2 h-2 rounded-full bg-[#d4af37] animate-pulse"></span>
+                            <span class="text-xs uppercase tracking-widest text-[#d4af37] font-semibold">Novo Conceito em Barbearia</span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-['Playfair_Display'] font-bold leading-tight">
+                            Estilo, Tradição e <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#f3e5ab] to-[#aa8c2c]">Sofisticação</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-[#a3a3a3] max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                            Muito mais que um corte de cabelo. O Barber Club oferece uma experiência exclusiva com barbearia clássica, drinks artesanais, charutaria e um ambiente pensado para o homem moderno.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#agendamento" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] text-black font-bold text-base shadow-xl shadow-[#d4af37]/20 hover:scale-105 transition-transform text-center">
+                                Agendar Experiência
+                            </a>
+                            <a href="#servicos" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] text-white font-semibold text-base transition-colors text-center flex items-center justify-center gap-2">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                                Ver Serviços
+                            </a>
+                        </div>
+
+                        <!-- Stats / Badges -->
+                        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-[#222] mt-4">
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-bold font-['Playfair_Display'] text-[#d4af37]">15k+</h3>
+                                <p class="text-xs text-[#888] uppercase tracking-wider mt-1">Clientes Atendidos</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-bold font-['Playfair_Display'] text-[#d4af37]">4.9</h3>
+                                <p class="text-xs text-[#888] uppercase tracking-wider mt-1">Avaliação Média</p>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl sm:text-3xl font-bold font-['Playfair_Display'] text-[#d4af37]">8 Anos</h3>
+                                <p class="text-xs text-[#888] uppercase tracking-wider mt-1">De Tradição</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Direita: Imagem / Card Destaque -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="absolute -inset-1.5 bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] rounded-3xl blur-lg opacity-30 animate-pulse"></div>
+                            <div class="relative rounded-3xl overflow-hidden border border-[#333] bg-[#141414] shadow-2xl">
+                                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=800" alt="Barbearia Barber Club" class="w-full h-[480px] object-cover hover:scale-105 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-transparent to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-[#0c0c0c]/80 backdrop-blur-md border border-[#333] flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 rounded-xl bg-[#d4af37]/20 flex items-center justify-center text-[#d4af37]">
+                                            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-[#888] uppercase font-semibold">Horário de Funcionamento</p>
+                                            <p class="text-sm font-bold text-white">Seg - Sáb: 09h às 20h</p>
+                                        </div>
+                                    </div>
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold border border-emerald-500/20">Aberto</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Diferenciais -->
+        <section class="py-16 bg-[#111] border-y border-[#222]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-8 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#d4af37] transition-all group">
+                        <div class="w-14 h-14 rounded-2xl bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-['Playfair_Display'] text-white mb-3">Profissionais Master</h3>
+                        <p class="text-sm text-[#999] leading-relaxed">Barbeiros com mais de 10 anos de experiência, especializados em cortes clássicos, modernos e barbas impecáveis.</p>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#d4af37] transition-all group">
+                        <div class="w-14 h-14 rounded-2xl bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-['Playfair_Display'] text-white mb-3">Bar & Lounge Exclusivo</h3>
+                        <p class="text-sm text-[#999] leading-relaxed">Desfrute de drinks artesanais, cervejas premium, café expresso de cortesia e um ambiente altamente sofisticado.</p>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-[#161616] border border-[#262626] hover:border-[#d4af37] transition-all group">
+                        <div class="w-14 h-14 rounded-2xl bg-[#d4af37]/10 flex items-center justify-center text-[#d4af37] mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold font-['Playfair_Display'] text-white mb-3">Produtos Premium</h3>
+                        <p class="text-sm text-[#999] leading-relaxed">Trabalhamos exclusivamente com as melhores marcas mundiais de pomadas, óleos para barba e loções pós-barba.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Serviços e Preços (Vitrine com Filtro JS - 6 Cards) -->
+        <section id="servicos" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Nossa Tabela</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Serviços & Preços</h2>
+                    <p class="text-[#999] text-sm sm:text-base">Escolha o serviço desejado, adicione ao seu carrinho de agendamento ou selecione diretamente abaixo.</p>
+                    
+                    <!-- Filtros da Vitrine -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 mt-8">
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#d4af37] text-black transition-all" data-filter="all">Todos</button>
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#1a1a1a] text-[#aaa] border border-[#333] hover:border-[#d4af37] transition-all" data-filter="cabelo">Cabelo</button>
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#1a1a1a] text-[#aaa] border border-[#333] hover:border-[#d4af37] transition-all" data-filter="barba">Barba</button>
+                        <button class="filter-btn px-5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-[#1a1a1a] text-[#aaa] border border-[#333] hover:border-[#d4af37] transition-all" data-filter="combo">Combos</button>
+                    </div>
+                </div>
+
+                <!-- Grid de 6 Cards -->
+                <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="cabelo">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=600" alt="Corte Clássico" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">30 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Corte Cabelo Executivo</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="70.00">R$ 70,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Corte tesoura ou máquina com acabamento impecável, lavagem com shampoo premium e finalização.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Corte Cabelo Executivo', 70.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="barba">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600" alt="Barba Terapia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">35 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Barba Terapia Completa</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="55.00">R$ 55,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Toalha quente com essência de eucalipto, óleos essenciais, navalha tradicional e balm hidratante.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Barba Terapia Completa', 55.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="combo">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=600" alt="Combo Club" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">60 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Combo Barber Club</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="110.00">R$ 110,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Cabelo executivo + Barba terapia completa + Drink artesanal de cortesia no nosso bar.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Combo Barber Club', 110.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="cabelo">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1517832606793-55289947b952?auto=format&fit=crop&q=80&w=600" alt="Pintura e Pigmentação" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">45 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Pigmentação Capilar</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="85.00">R$ 85,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Camuflagem de fios brancos ou correção de falhas com tintura profissional de alta fixação.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Pigmentação Capilar', 85.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="combo">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=600" alt="Pai e Filho" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">50 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Pai & Filho</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="120.00">R$ 120,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Momento especial em dupla. Cortes executivos para o pai e para o filho com brindes inclusos.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Pai & Filho', 120.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="service-card rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden hover:border-[#d4af37] transition-all duration-300 flex flex-col justify-between group" data-category="barba">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1512864082165-024223293881?auto=format&fit=crop&q=80&w=600" alt="Tratamento Capilar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-[#0c0c0c]/80 backdrop-blur-md text-[#d4af37] font-bold text-xs border border-[#333]">30 min</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Hidratação & Relax</h3>
+                                    <span class="text-xl font-bold text-[#d4af37]" data-price="45.00">R$ 45,00</span>
+                                </div>
+                                <p class="text-sm text-[#999] leading-relaxed">Tratamento profundo capilar com massagem craniana relaxante e óleos nutritivos revitalizantes.</p>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0">
+                            <button onclick="adicionarAoCarrinho('Hidratação & Relax', 45.00)" class="w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] hover:bg-[#d4af37] hover:text-black font-bold text-sm transition-all flex items-center justify-center gap-2 group/btn">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37] group-hover/btn:text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                                Adicionar ao Agendamento
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apresentação dos Profissionais -->
+        <section id="equipe" class="py-24 bg-[#111] border-y border-[#222]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Nossa Equipe</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Master Barbeiros</h2>
+                    <p class="text-[#999] text-sm sm:text-base">Profissionais altamente qualificados prontos para entregar o melhor corte e atendimento.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Barbeiro 1 -->
+                    <div class="rounded-2xl bg-[#161616] border border-[#262626] overflow-hidden group">
+                        <div class="relative h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600" alt="Carlos Silva" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#161616] via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-center -mt-12 relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#aa8c2c] text-black font-bold text-2xl flex items-center justify-center mx-auto shadow-lg shadow-[#d4af37]/20 mb-4 border-2 border-[#161616]">
+                                CS
+                            </div>
+                            <h3 class="text-2xl font-bold font-['Playfair_Display'] text-white">Carlos Silva</h3>
+                            <p class="text-xs text-[#d4af37] uppercase tracking-wider font-semibold mt-1">Master Barber & Fundador</p>
+                            <p class="text-sm text-[#999] mt-3">Especialista em cortes clássicos ingleses e barbas com navalha à moda antiga.</p>
+                            <a href="#agendamento" onclick="selecionarBarbeiroNoForm('Carlos Silva')" class="mt-6 inline-block w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] font-semibold text-sm transition-colors text-[#d4af37]">Agendar com Carlos</a>
+                        </div>
+                    </div>
+
+                    <!-- Barbeiro 2 -->
+                    <div class="rounded-2xl bg-[#161616] border border-[#262626] overflow-hidden group">
+                        <div class="relative h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600" alt="Marcos Vinícius" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#161616] via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-center -mt-12 relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#aa8c2c] text-black font-bold text-2xl flex items-center justify-center mx-auto shadow-lg shadow-[#d4af37]/20 mb-4 border-2 border-[#161616]">
+                                MV
+                            </div>
+                            <h3 class="text-2xl font-bold font-['Playfair_Display'] text-white">Marcos Vinícius</h3>
+                            <p class="text-xs text-[#d4af37] uppercase tracking-wider font-semibold mt-1">Fade & Hair Stylist</p>
+                            <p class="text-sm text-[#999] mt-3">Campeão nacional de freestyle e especialista em degradês perfeitos e pigmentação.</p>
+                            <a href="#agendamento" onclick="selecionarBarbeiroNoForm('Marcos Vinícius')" class="mt-6 inline-block w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] font-semibold text-sm transition-colors text-[#d4af37]">Agendar com Marcos</a>
+                        </div>
+                    </div>
+
+                    <!-- Barbeiro 3 -->
+                    <div class="rounded-2xl bg-[#161616] border border-[#262626] overflow-hidden group">
+                        <div class="relative h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=600" alt="Renato Mendes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#161616] via-transparent to-transparent"></div>
+                        </div>
+                        <div class="p-6 text-center -mt-12 relative z-10">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#aa8c2c] text-black font-bold text-2xl flex items-center justify-center mx-auto shadow-lg shadow-[#d4af37]/20 mb-4 border-2 border-[#161616]">
+                                RM
+                            </div>
+                            <h3 class="text-2xl font-bold font-['Playfair_Display'] text-white">Renato Mendes</h3>
+                            <p class="text-xs text-[#d4af37] uppercase tracking-wider font-semibold mt-1">Beard Specialist</p>
+                            <p class="text-sm text-[#999] mt-3">Especialista em barbas volumosas, modelagem com óleos quentes e tratamentos faciais.</p>
+                            <a href="#agendamento" onclick="selecionarBarbeiroNoForm('Renato Mendes')" class="mt-6 inline-block w-full py-3 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-[#d4af37] font-semibold text-sm transition-colors text-[#d4af37]">Agendar com Renato</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulador / Calculadora do Nicho -->
+        <section id="simulador" class="py-24 relative overflow-hidden">
+            <div class="absolute top-1/2 right-0 w-96 h-96 bg-[#d4af37]/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6">
+                        <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Simulador de Experiência</span>
+                        <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Monte seu Pacote Personalizado</h2>
+                        <p class="text-[#999] text-sm sm:text-base leading-relaxed mb-6">
+                            Utilize nosso simulador interativo para estimar o tempo e o investimento do seu próximo ritual de cuidados no Barber Club.
+                        </p>
+                        <ul class="space-y-4 text-sm text-[#ccc]">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Desconto progressivo para pacotes combinados.
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Bebida artesanal inclusa nos pacotes VIP.
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-[22px] h-[22px] text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                Prioridade na escolha do horário.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="p-8 rounded-3xl bg-[#141414] border border-[#333] shadow-2xl">
+                            <h3 class="text-2xl font-bold font-['Playfair_Display'] mb-6 text-white">Calculadora Barber Club</h3>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Selecione o Corte Principal</label>
+                                    <select id="sim-corte" class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                        <option value="70">Corte Cabelo Executivo - R$ 70,00</option>
+                                        <option value="85">Pigmentação Capilar - R$ 85,00</option>
+                                        <option value="50">Corte Simples / Manutenção - R$ 50,00</option>
+                                        <option value="0">Nenhum corte (Apenas Barba/Outros)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Cuidados com a Barba</label>
+                                    <select id="sim-barba" class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                        <option value="55">Barba Terapia Completa - R$ 55,00</option>
+                                        <option value="35">Aparo e Alinhamento Rápido - R$ 35,00</option>
+                                        <option value="0">Nenhum cuidado com barba</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Tratamento Adicional / Bebida</label>
+                                    <select id="sim-extra" class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                        <option value="45">Hidratação & Relax - R$ 45,00</option>
+                                        <option value="25">Drink Artesanal & Charuto Select - R$ 25,00</option>
+                                        <option value="0">Nenhum adicional</option>
+                                    </select>
+                                </div>
+
+                                <div class="pt-6 border-t border-[#262626] flex items-center justify-between">
+                                    <div>
+                                        <p class="text-xs text-[#888] uppercase font-semibold">Valor Estimado</p>
+                                        <h4 id="sim-total" class="text-3xl font-bold text-[#d4af37] font-['Playfair_Display'] mt-1">R$ 170,00</h4>
+                                    </div>
+                                    <button onclick="adicionarSimulacaoAoCarrinho()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] text-black font-bold text-sm shadow-lg shadow-[#d4af37]/20 hover:scale-105 transition-transform">
+                                        Agendar Este Pacote
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeria de Fotos -->
+        <section id="galeria" class="py-24 bg-[#111] border-y border-[#222]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Ambiente & Estilo</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Galeria Barber Club</h2>
+                    <p class="text-[#999] text-sm sm:text-base">Conheça nossa estrutura moderna, aconchegante e equipada com o melhor para o seu conforto.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=600" alt="Galeria 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Cadeiras de Alta Tecnologia</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=600" alt="Galeria 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Bar & Lounge Exclusivo</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=600" alt="Galeria 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Atendimento Personalizado</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1517832606793-55289947b952?auto=format&fit=crop&q=80&w=600" alt="Galeria 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Produtos de Primeira Linha</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1512864082165-024223293881?auto=format&fit=crop&q=80&w=600" alt="Galeria 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Ambiente Clássico & Moderno</span>
+                        </div>
+                    </div>
+                    <div class="relative h-72 rounded-2xl overflow-hidden group border border-[#262626]">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=600" alt="Galeria 6" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-6">
+                            <span class="text-white font-['Playfair_Display'] text-lg font-bold">Profissionais Dedicados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Depoimentos / Avaliações -->
+        <section id="avaliacoes" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Depoimentos</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">O Que Dizem Nossos Clientes</h2>
+                    <p class="text-[#999] text-sm sm:text-base">A satisfação de quem frequenta o Barber Club é o nosso maior orgulho.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Depoimento 1 -->
+                    <div class="p-8 rounded-2xl bg-[#141414] border border-[#262626] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#d4af37] mb-4">
+                                ★★★★★
+                            </div>
+                            <p class="text-sm text-[#ccc] leading-relaxed italic mb-6">"Melhor barbearia de São Paulo! O atendimento é impecável, o corte fica perfeito e ainda tomo um ótimo whiskey enquanto aguardo. Recomendo demais!"</p>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-[#222]">
+                            <div class="w-12 h-12 rounded-full bg-[#d4af37]/20 text-[#d4af37] font-bold flex items-center justify-center">
+                                FL
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Felipe Lacerda</h4>
+                                <p class="text-xs text-[#777]">Cliente há 3 anos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 2 -->
+                    <div class="p-8 rounded-2xl bg-[#141414] border border-[#262626] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#d4af37] mb-4">
+                                ★★★★★
+                            </div>
+                            <p class="text-sm text-[#ccc] leading-relaxed italic mb-6">"Ambiente sofisticado e profissionais que realmente entendem do assunto. O Carlos acertou em cheio no meu degradê. Virei cliente fiel!"</p>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-[#222]">
+                            <div class="w-12 h-12 rounded-full bg-[#d4af37]/20 text-[#d4af37] font-bold flex items-center justify-center">
+                                RA
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Rodrigo Azevedo</h4>
+                                <p class="text-xs text-[#777]">Cliente há 1 ano</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 3 -->
+                    <div class="p-8 rounded-2xl bg-[#141414] border border-[#262626] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-[#d4af37] mb-4">
+                                ★★★★★
+                            </div>
+                            <p class="text-sm text-[#ccc] leading-relaxed italic mb-6">"Levei meu filho para fazermos o combo Pai & Filho. Experiência fantástica, atendimento primoroso e o espaço é extremamente limpo e elegante."</p>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-[#222]">
+                            <div class="w-12 h-12 rounded-full bg-[#d4af37]/20 text-[#d4af37] font-bold flex items-center justify-center">
+                                GB
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Gustavo Borges</h4>
+                                <p class="text-xs text-[#777]">Cliente novo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Área de Agendamento -->
+        <section id="agendamento" class="py-24 bg-[#111] border-y border-[#222] relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Reserva Online</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Agende Seu Horário</h2>
+                    <p class="text-[#999] text-sm sm:text-base">Preencha os dados abaixo para garantir seu atendimento sem filas.</p>
+                </div>
+
+                <div class="p-8 sm:p-12 rounded-3xl bg-[#161616] border border-[#262626] shadow-2xl">
+                    <form id="booking-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Seu Nome Completo *</label>
+                                <input type="text" id="client-name" required placeholder="Ex: João da Silva" class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">WhatsApp / Telefone *</label>
+                                <input type="tel" id="client-phone" required placeholder="Ex: (11) 99999-9999" class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Selecione o Serviço *</label>
+                                <select id="booking-service" required class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                    <option value="">Escolha um serviço...</option>
+                                    <option value="Corte Cabelo Executivo (R$ 70,00)">Corte Cabelo Executivo - R$ 70,00</option>
+                                    <option value="Barba Terapia Completa (R$ 55,00)">Barba Terapia Completa - R$ 55,00</option>
+                                    <option value="Combo Barber Club (R$ 110,00)">Combo Barber Club - R$ 110,00</option>
+                                    <option value="Pigmentação Capilar (R$ 85,00)">Pigmentação Capilar - R$ 85,00</option>
+                                    <option value="Pai & Filho (R$ 120,00)">Pai & Filho - R$ 120,00</option>
+                                    <option value="Hidratação & Relax (R$ 45,00)">Hidratação & Relax - R$ 45,00</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Profissional Desejado *</label>
+                                <select id="booking-barber" required class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                    <option value="">Qualquer profissional disponível</option>
+                                    <option value="Carlos Silva">Carlos Silva (Master)</option>
+                                    <option value="Marcos Vinícius">Marcos Vinícius (Fade)</option>
+                                    <option value="Renato Mendes">Renato Mendes (Beard)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Data do Atendimento *</label>
+                                <input type="date" id="booking-date" required class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase font-semibold text-[#888] mb-2">Horário Disponível *</label>
+                                <select id="booking-time" required class="w-full bg-[#1a1a1a] border border-[#333] rounded-xl px-4 py-3.5 text-white font-medium focus:border-[#d4af37] outline-none transition-colors">
+                                    <option value="">Primeiro selecione a data...</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="17:00">17:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="19:00">19:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] text-black font-bold text-base shadow-xl shadow-[#d4af37]/20 hover:opacity-90 transition-opacity">
+                            Confirmar Agendamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Acordeão -->
+        <section id="faq" class="py-24 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Dúvidas Frequentes</span>
+                    <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-4">Perguntas Frequentes</h2>
+                    <p class="text-[#999] text-sm sm:text-base">Tudo o que você precisa saber antes de agendar sua visita ao Barber Club.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- FAQ 1 -->
+                    <div class="rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden transition-all">
+                        <button class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-lg text-white hover:text-[#d4af37] transition-colors">
+                            <span>Preciso agendar horário com antecedência ou posso ir direto?</span>
+                            <svg class="w-[22px] h-[22px] transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-sm text-[#999] leading-relaxed">
+                            Recomendamos o agendamento prévio através do nosso site ou WhatsApp para garantir o seu horário de preferência. No entanto, clientes sem agendamento são atendidos mediante disponibilidade na recepção.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden transition-all">
+                        <button class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-lg text-white hover:text-[#d4af37] transition-colors">
+                            <span>Quais formas de pagamento são aceitas no local?</span>
+                            <svg class="w-[22px] h-[22px] transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-sm text-[#999] leading-relaxed">
+                            Aceitamos cartões de crédito e débito das principais bandeiras, PIX, dinheiro e carteiras digitais.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden transition-all">
+                        <button class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-lg text-white hover:text-[#d4af37] transition-colors">
+                            <span>Como funciona o cancelamento de um agendamento?</span>
+                            <svg class="w-[22px] h-[22px] transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-sm text-[#999] leading-relaxed">
+                            Você pode cancelar seu agendamento diretamente na nossa área de "Meus Agendamentos" (acessada pelo ícone de carrinho no topo) informando seu código de reserva ou telefone, ou através do painel de administração.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="rounded-2xl bg-[#141414] border border-[#262626] overflow-hidden transition-all">
+                        <button class="faq-toggle w-full p-6 text-left flex items-center justify-between font-bold text-lg text-white hover:text-[#d4af37] transition-colors">
+                            <span>As bebidas do bar são cortesia para todos os clientes?</span>
+                            <svg class="w-[22px] h-[22px] transform transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-6 text-sm text-[#999] leading-relaxed">
+                            Café expresso e água são cortesias para todos os nossos clientes. Drinks artesanais, cervejas premium e charutos estão inclusos em combos VIP ou disponíveis para consumo à parte.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informações de Contato e Localização -->
+        <section class="py-24 bg-[#111] border-t border-[#222]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.3em] text-[#d4af37] font-semibold">Localização & Contato</span>
+                        <h2 class="text-3xl sm:text-5xl font-['Playfair_Display'] font-bold mt-2 mb-6">Venha Nos Visitar</h2>
+                        <p class="text-[#999] text-sm sm:text-base leading-relaxed mb-8">
+                            Estamos localizados no coração da cidade, em uma região de fácil acesso com estacionamento próprio e segurança.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center shrink-0">
+                                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-base">Endereço</h4>
+                                    <p class="text-sm text-[#999] mt-1">Av. Brigadeiro Luis Antonio, 1500 - Jardins, São Paulo - SP</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center shrink-0">
+                                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-base">Telefone & WhatsApp</h4>
+                                    <p class="text-sm text-[#999] mt-1">(11) 98888-7777 / (11) 3333-4444</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-[#d4af37]/10 text-[#d4af37] flex items-center justify-center shrink-0">
+                                    <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-base">Horário de Atendimento</h4>
+                                    <p class="text-sm text-[#999] mt-1">Segunda a Sábado: 09:00 às 20:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl overflow-hidden border border-[#262626] h-[400px] relative bg-[#141414] flex items-center justify-center">
+                        <!-- Mapa Fictício / Ilustrativo -->
+                        <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=800');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#111] via-transparent to-transparent"></div>
+                        <div class="relative z-10 p-6 rounded-2xl bg-[#0c0c0c]/90 backdrop-blur-md border border-[#333] text-center max-w-sm mx-auto shadow-2xl">
+                            <div class="w-12 h-12 rounded-full bg-[#d4af37]/20 text-[#d4af37] flex items-center justify-center mx-auto mb-3">
+                                <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <h4 class="text-white font-bold text-lg font-['Playfair_Display']">Barber Club Jardins</h4>
+                            <p class="text-xs text-[#999] mt-1 mb-4">Clique abaixo para abrir a rota no aplicativo de mapas.</p>
+                            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-block px-5 py-2.5 rounded-xl bg-[#d4af37] text-black font-bold text-xs uppercase tracking-wider hover:opacity-90 transition-opacity">
+                                Abrir no Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé Completo -->
+    <footer class="bg-[#080808] border-t border-[#222] py-16 text-[#888]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#d4af37] to-[#aa8c2c] flex items-center justify-center text-black font-bold text-lg">
+                            BC
+                        </div>
+                        <span class="font-['Playfair_Display'] font-bold text-lg tracking-wider text-white">BARBER CLUB</span>
+                    </a>
+                    <p class="text-xs text-[#888] leading-relaxed">
+                        A excelência em barbearia clássica e moderna. O ponto de encontro para homens que valorizam o próprio estilo.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Navegação</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#inicio" class="hover:text-[#d4af37] transition-colors">Início</a></li>
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Serviços & Preços</a></li>
+                        <li><a href="#equipe" class="hover:text-[#d4af37] transition-colors">Nossos Barbeiros</a></li>
+                        <li><a href="#galeria" class="hover:text-[#d4af37] transition-colors">Galeria de Fotos</a></li>
+                        <li><a href="#simulador" class="hover:text-[#d4af37] transition-colors">Simulador</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Serviços Principais</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Corte Cabelo Executivo</a></li>
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Barba Terapia Completa</a></li>
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Combo Barber Club</a></li>
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Pigmentação Capilar</a></li>
+                        <li><a href="#servicos" class="hover:text-[#d4af37] transition-colors">Pai & Filho</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Newsletter & Social</h4>
+                    <p class="text-xs text-[#888] mb-4">Receba dicas de estilo e promoções exclusivas diretamente no seu e-mail.</p>
+                    <form onsubmit="inscreverNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Seu e-mail" class="bg-[#141414] border border-[#333] rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-[#d4af37] w-full">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-[#d4af37] text-black font-bold text-xs hover:opacity-90 transition-opacity">OK</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between text-xs text-[#777]">
+                <p>&copy; 2025 Barber Club Social Club. Todos os direitos reservados. Projeto Demonstração.</p>
+                <div class="flex gap-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-[#d4af37]">Termos de Uso</a>
+                    <a href="#" class="hover:text-[#d4af37]">Política de Privacidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrinho Lateral / Meus Agendamentos -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-auto"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-[#121212] border-l border-[#262626] p-6 flex flex-col justify-between pointer-events-auto transform translate-x-full transition-transform duration-300 shadow-2xl" id="cart-panel">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-[#222]">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-[22px] h-[22px] text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5m8 2V5m-9 4h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <h3 class="text-lg font-bold font-['Playfair_Display'] text-white">Meus Agendamentos & Carrinho</h3>
+                    </div>
+                    <button id="close-cart" class="p-2 text-[#888] hover:text-white">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div id="cart-items-container" class="py-6 space-y-4 max-h-[50vh] overflow-y-auto">
+                    <!-- Itens inseridos via JS -->
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-[#222]">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-sm text-[#888]">Total Estimado:</span>
+                    <span id="cart-total-price" class="text-2xl font-bold text-[#d4af37] font-['Playfair_Display']">R$ 0,00</span>
+                </div>
+                <button onclick="irParaAgendamento()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#aa8c2c] text-black font-bold text-sm shadow-lg shadow-[#d4af37]/20 hover:opacity-90 transition-opacity mb-3">
+                    Concluir Agendamento
+                </button>
+                <button onclick="limparCarrinho()" class="w-full py-2.5 rounded-xl bg-[#1a1a1a] border border-[#333] hover:border-red-500 hover:text-red-400 text-xs text-[#888] font-semibold transition-colors">
+                    Limpar Lista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal do Painel Administrativo -->
+    <div id="admin-modal" class="fixed inset-0 z-50 pointer-events-none opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div id="admin-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm pointer-events-auto"></div>
+        <div class="relative w-full max-w-5xl max-h-[90vh] bg-[#141414] border border-[#333] rounded-3xl p-6 sm:p-8 pointer-events-auto flex flex-col shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300" id="admin-panel">
+            <div class="flex items-center justify-between pb-6 border-b border-[#262626]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#d4af37]/20 text-[#d4af37] flex items-center justify-center font-bold">
+                        <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold font-['Playfair_Display'] text-white">Painel Administrativo Barber Club</h3>
+                        <p class="text-xs text-[#888]">Gerenciamento completo de agendamentos e cancelamentos</p>
+                    </div>
+                </div>
+                <button id="close-admin" class="p-2 text-[#888] hover:text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Conteúdo do Admin -->
+            <div class="py-6 overflow-y-auto flex-1 space-y-6">
+                <!-- Cards de Estatísticas Admin -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-[#1a1a1a] border border-[#262626]">
+                        <p class="text-xs text-[#888] uppercase font-semibold">Total de Agendamentos</p>
+                        <h4 id="admin-total-count" class="text-3xl font-bold text-white font-['Playfair_Display'] mt-1">0</h4>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#1a1a1a] border border-[#262626]">
+                        <p class="text-xs text-[#888] uppercase font-semibold">Ativos Confirmados</p>
+                        <h4 id="admin-active-count" class="text-3xl font-bold text-emerald-400 font-['Playfair_Display'] mt-1">0</h4>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#1a1a1a] border border-[#262626]">
+                        <p class="text-xs text-[#888] uppercase font-semibold">Cancelados</p>
+                        <h4 id="admin-canceled-count" class="text-3xl font-bold text-red-400 font-['Playfair_Display'] mt-1">0</h4>
+                    </div>
+                </div>
+
+                <!-- Tabela de Agendamentos -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-[#d4af37] mb-4">Lista de Agendamentos no Sistema</h4>
+                    <div class="overflow-x-auto rounded-2xl border border-[#262626]">
+                        <table class="w-full text-left text-sm text-[#ccc]">
+                            <thead class="bg-[#1a1a1a] text-xs uppercase text-[#888] border-b border-[#262626]">
+                                <tr>
+                                    <th class="p-4">Cliente</th>
+                                    <th class="p-4">Contato</th>
+                                    <th class="p-4">Serviço</th>
+                                    <th class="p-4">Barbeiro</th>
+                                    <th class="p-4">Data / Hora</th>
+                                    <th class="p-4">Status</th>
+                                    <th class="p-4 text-right">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-table-body" class="divide-y divide-[#222]">
+                                <!-- Preenchido via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast / Feedback Visual -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div><script>// Estado Global da Aplicação
+let cart = JSON.parse(localStorage.getItem('barber_cart')) || [];
+let appointments = JSON.parse(localStorage.getItem('barber_appointments')) || [
+    {
+        id: 'BC-1001',
+        clientName: 'Carlos Eduardo',
+        clientPhone: '(11) 97777-8888',
+        service: 'Combo Barber Club (R$ 110,00)',
+        barber: 'Carlos Silva',
+        date: '2025-03-10',
+        time: '14:00',
+        status: 'Confirmado'
+    },
+    {
+        id: 'BC-1002',
+        clientName: 'Bruno Henrique',
+        clientPhone: '(11) 96666-5555',
+        service: 'Corte Cabelo Executivo (R$ 70,00)',
+        barber: 'Marcos Vinícius',
+        date: '2025-03-11',
+        time: '10:00',
+        status: 'Confirmado'
+    }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+    initNavbarScroll();
+    initMobileMenu();
+    initServiceFilters();
+    initSimulator();
+    initFAQ();
+    initCartDrawer();
+    initAdminModal();
+    initBookingForm();
+    renderCart();
+    renderAdminAppointments();
+});
+
+// 1. Navbar Scroll Effect
+function initNavbarScroll() {
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+            navbar.classList.add('bg-[#0c0c0c]', 'shadow-lg', 'border-b', 'border-[#333]');
+        } else {
+            navbar.classList.remove('shadow-lg');
+        }
+    });
+}
+
+// 2. Menu Mobile Toggle
+function initMobileMenu() {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const links = document.querySelectorAll('.mobile-link');
+
+    toggle.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+    });
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+        });
+    });
+}
+
+// 3. Filtro da Vitrine de Serviços (JS com addEventListener e data-attributes)
+function initServiceFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active classes
+            filterBtns.forEach(b => {
+                b.classList.remove('bg-[#d4af37]', 'text-black');
+                b.classList.add('bg-[#1a1a1a]', 'text-[#aaa]', 'border', 'border-[#333]');
+            });
+
+            // Add active to clicked
+            btn.classList.remove('bg-[#1a1a1a]', 'text-[#aaa]', 'border', 'border-[#333]');
+            btn.classList.add('bg-[#d4af37]', 'text-black');
+
+            const filter = btn.getAttribute('data-filter');
+
+            serviceCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filter === 'all' || category === filter) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+}
+
+// 4. Simulador / Calculadora do Nicho (com parseFloat e sem NaN)
+function initSimulator() {
+    const simCorte = document.getElementById('sim-corte');
+    const simBarba = document.getElementById('sim-barba');
+    const simExtra = document.getElementById('sim-extra');
+    const simTotal = document.getElementById('sim-total');
+
+    function calcularSimulador() {
+        const valCorte = parseFloat(simCorte.value) || 0;
+        const valBarba = parseFloat(simBarba.value) || 0;
+        const valExtra = parseFloat(simExtra.value) || 0;
+
+        const total = valCorte + valBarba + valExtra;
+        simTotal.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    simCorte.addEventListener('change', calcularSimulador);
+    simBarba.addEventListener('change', calcularSimulador);
+    simExtra.addEventListener('change', calcularSimulador);
+
+    calcularSimulador();
+}
+
+function adicionarSimulacaoAoCarrinho() {
+    const simCorte = document.getElementById('sim-corte');
+    const simBarba = document.getElementById('sim-barba');
+    const simExtra = document.getElementById('sim-extra');
+
+    const corteText = simCorte.options[simCorte.selectedIndex].text;
+    const barbaText = simBarba.options[simBarba.selectedIndex].text;
+    const extraText = simExtra.options[simExtra.selectedIndex].text;
+
+    const valCorte = parseFloat(simCorte.value) || 0;
+    const valBarba = parseFloat(simBarba.value) || 0;
+    const valExtra = parseFloat(simExtra.value) || 0;
+
+    if (valCorte > 0) adicionarAoCarrinho(corteText, valCorte);
+    if (valBarba > 0) adicionarAoCarrinho(barbaText, valBarba);
+    if (valExtra > 0) adicionarAoCarrinho(extraText, valExtra);
+
+    abrirCarrinho();
+    mostrarToast('Pacote simulado adicionado com sucesso!');
+}
+
+// 5. FAQ Acordeão
+function initFAQ() {
+    const toggles = document.querySelectorAll('.faq-toggle');
+
+    toggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling;
+            const icon = toggle.querySelector('svg');
+
+            // Toggle active state
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        });
+    });
+}
+
+// 6. Carrinho Lateral & Agendamentos
+function initCartDrawer() {
+    const btnCart = document.getElementById('btn-cart');
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartPanel = document.getElementById('cart-panel');
+    const closeCart = document.getElementById('close-cart');
+
+    function openCart() {
+        cartDrawer.classList.remove('pointer-events-none', 'opacity-0');
+        cartDrawer.classList.add('opacity-100');
+        cartPanel.classList.remove('translate-x-full');
+    }
+
+    function closeCartDrawer() {
+        cartPanel.classList.add('translate-x-full');
+        cartDrawer.classList.remove('opacity-100');
+        cartDrawer.classList.add('opacity-0');
+        setTimeout(() => {
+            cartDrawer.classList.add('pointer-events-none');
+        }, 300);
+    }
+
+    btnCart.addEventListener('click', openCart);
+    cartBackdrop.addEventListener('click', closeCartDrawer);
+    closeCart.addEventListener('click', closeCartDrawer);
+
+    window.abrirCarrinho = openCart;
+    window.fecharCarrinho = closeCartDrawer;
+}
+
+function adicionarAoCarrinho(nome, preco) {
+    const itemExistente = cart.find(item => item.name === nome);
+    if (itemExistente) {
+        itemExistente.quantity += 1;
+    } else {
+        cart.push({ name: nome, price: parseFloat(preco) || 0, quantity: 1 });
+    }
+
+    salvarCarrinhoStorage();
+    renderCart();
+    abrirCarrinho();
+    mostrarToast(`"${nome}" adicionado ao carrinho!`);
+}
+
+function removerDoCarrinho(index) {
+    cart.splice(index, 1);
+    salvarCarrinhoStorage();
+    renderCart();
+}
+
+function limparCarrinho() {
+    cart = [];
+    salvarCarrinhoStorage();
+    renderCart();
+    mostrarToast('Carrinho limpo.');
+}
+
+function salvarCarrinhoStorage() {
+    localStorage.setItem('barber_cart', JSON.stringify(cart));
+}
+
+function renderCart() {
+    const container = document.getElementById('cart-items-container');
+    const totalPriceEl = document.getElementById('cart-total-price');
+    const counterEl = document.getElementById('cart-counter');
+
+    counterEl.textContent = cart.reduce((acc, item) => acc + item.quantity, 0);
+
+    if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-[#777] text-center py-8">Seu carrinho/agendamentos está vazio.</p>`;
+        totalPriceEl.textContent = 'R$ 0,00';
+        return;
+    }
+
+    let html = '';
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+        html += `
+            <div class="p-4 rounded-xl bg-[#1a1a1a] border border-[#262626] flex items-center justify-between gap-4">
+                <div>
+                    <h4 class="text-sm font-bold text-white">${item.name}</h4>
+                    <p class="text-xs text-[#d4af37] mt-1">R$ ${item.price.toFixed(2).replace('.', ',')} x ${item.quantity}</p>
+                </div>
+                <button onclick="removerDoCarrinho(${index})" class="p-2 text-[#777] hover:text-red-400 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                </button>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+    totalPriceEl.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+}
+
+function irParaAgendamento() {
+    fecharCarrinho();
+    const agendamentoSec = document.getElementById('agendamento');
+    agendamentoSec.scrollIntoView({ behavior: 'smooth' });
+
+    if (cart.length > 0) {
+        const serviceSelect = document.getElementById('booking-service');
+        serviceSelect.value = `${cart[0].name} (R$ ${cart[0].price.toFixed(2).replace('.', ',')})`;
+    }
+}
+
+// 7. Painel Administrativo
+function initAdminModal() {
+    const btnOpen = document.getElementById('btn-open-admin');
+    const modal = document.getElementById('admin-modal');
+    const backdrop = document.getElementById('admin-backdrop');
+    const panel = document.getElementById('admin-panel');
+    const btnClose = document.getElementById('close-admin');
+
+    function openAdmin() {
+        modal.classList.remove('pointer-events-none', 'opacity-0');
+        modal.classList.add('opacity-100');
+        panel.classList.remove('scale-95');
+        panel.classList.add('scale-100');
+        renderAdminAppointments();
+    }
+
+    function closeAdmin() {
+        panel.classList.remove('scale-100');
+        panel.classList.add('scale-95');
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        setTimeout(() => {
+            modal.classList.add('pointer-events-none');
+        }, 300);
+    }
+
+    btnOpen.addEventListener('click', openAdmin);
+    backdrop.addEventListener('click', closeAdmin);
+    btnClose.addEventListener('click', closeAdmin);
+}
+
+function renderAdminAppointments() {
+    const tbody = document.getElementById('admin-table-body');
+    const totalEl = document.getElementById('admin-total-count');
+    const activeEl = document.getElementById('admin-active-count');
+    const canceledEl = document.getElementById('admin-canceled-count');
+
+    totalEl.textContent = appointments.length;
+    activeEl.textContent = appointments.filter(a => a.status === 'Confirmado').length;
+    canceledEl.textContent = appointments.filter(a => a.status === 'Cancelado').length;
+
+    if (appointments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-[#777]">Nenhum agendamento registrado no sistema.</td></tr>`;
+        return;
+    }
+
+    let html = '';
+    appointments.forEach(app => {
+        const isCanceled = app.status === 'Cancelado';
+        const badgeClass = isCanceled ? 'bg-red-500/10 text-red-400 border-red-500/20' : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+
+        html += `
+            <tr class="hover:bg-[#181818] transition-colors">
+                <td class="p-4 font-bold text-white">${app.clientName} <br><span class="text-xs text-[#777] font-normal">ID: ${app.id}</span></td>
+                <td class="p-4">${app.clientPhone}</td>
+                <td class="p-4">${app.service}</td>
+                <td class="p-4">${app.barber}</td>
+                <td class="p-4">${app.date} às ${app.time}</td>
+                <td class="p-4"><span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass}">${app.status}</span></td>
+                <td class="p-4 text-right">
+                    ${!isCanceled ? `<button onclick="cancelarAgendamento('${app.id}')" class="px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-semibold transition-colors">Cancelar</button>` : '<span class="text-xs text-[#666]">Encerrado</span>'}
+                </td>
+            </tr>
+        `;
+    });
+
+    tbody.innerHTML = html;
+}
+
+function cancelarAgendamento(id) {
+    const app = appointments.find(a => a.id === id);
+    if (app) {
+        app.status = 'Cancelado';
+        salvarAppointmentsStorage();
+        renderAdminAppointments();
+        mostrarToast(`Agendamento ${id} cancelado com sucesso. Horário liberado.`);
+    }
+}
+
+function salvarAppointmentsStorage() {
+    localStorage.setItem('barber_appointments', JSON.stringify(appointments));
+}
+
+// 8. Sistema de Agendamento Formulário
+function initBookingForm() {
+    const form = document.getElementById('booking-form');
+    
+    // Definir data mínima como hoje
+    const dateInput = document.getElementById('booking-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('client-name').value;
+        const phone = document.getElementById('client-phone').value;
+        const service = document.getElementById('booking-service').value;
+        const barber = document.getElementById('booking-barber').value || 'Qualquer profissional';
+        const date = document.getElementById('booking-date').value;
+        const time = document.getElementById('booking-time').value;
+
+        // Validação de conflito de horário
+        const conflito = appointments.find(a => a.date === date && a.time === time && a.barber === barber && a.status === 'Confirmado');
+        if (conflito) {
+            mostrarToast('Este horário já está reservado para este profissional. Escolha outro.', 'error');
+            return;
+        }
+
+        const newId = `BC-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        const novoAgendamento = {
+            id: newId,
+            clientName: name,
+            clientPhone: phone,
+            service: service,
+            barber: barber,
+            date: date,
+            time: time,
+            status: 'Confirmado'
+        };
+
+        appointments.push(novoAgendamento);
+        salvarAppointmentsStorage();
+        renderAdminAppointments();
+
+        form.reset();
+        mostrarToast(`Agendamento confirmado com sucesso! Código: ${newId}`);
+        
+        // Adicionar ao carrinho também para fácil visualização
+        adicionarAoCarrinho(service, 100);
+    });
+}
+
+function selecionarBarbeiroNoForm(nomeBarbeiro) {
+    const barberSelect = document.getElementById('booking-barber');
+    for (let i = 0; i < barberSelect.options.length; i++) {
+        if (barberSelect.options[i].text.includes(nomeBarbeiro)) {
+            barberSelect.selectedIndex = i;
+            break;
+        }
+    }
+    mostrarToast(`Barbeiro ${nomeBarbeiro} selecionado para o agendamento!`);
+}
+
+// 9. Newsletter
+function inscreverNewsletter(e) {
+    e.preventDefault();
+    mostrarToast('E-mail cadastrado com sucesso! Bem-vindo ao clube.');
+    e.target.reset();
+}
+
+// 10. Sistema de Feedback / Toast
+function mostrarToast(mensagem, tipo = 'success') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+
+    const bgClass = tipo === 'error' ? 'bg-red-500 text-white' : 'bg-[#d4af37] text-black';
+
+    toast.className = `p-4 rounded-xl font-bold text-xs shadow-xl flex items-center gap-3 transform translate-y-4 opacity-0 transition-all duration-300 pointer-events-auto ${bgClass}`;
+    toast.innerHTML = `
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span>${mensagem}</span>
+    `;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+    }, 50);
+
+    setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}</script>
